@@ -1,6 +1,7 @@
 import bpy, json, math, os
-DATA='/home/hatch/workspace/goals/blender/hidden_files/stage2_data.json'
-OUTDIR='/home/hatch/workspace/goals/blender/files/stage2'
+ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DATA=os.path.join(ROOT,'data','stage2_data.json')
+OUTDIR=ROOT
 os.makedirs(OUTDIR+'/models/guanxin_roads/meshes',exist_ok=True)
 d=json.load(open(DATA))
 
@@ -81,14 +82,6 @@ print('OBJECTS',len(scene.objects),'POLYGONS',tris,'ROADS',len(d['roads']))
 bpy.ops.wm.save_as_mainfile(filepath=OUTDIR+'/guanxin_stage2.blend')
 bpy.ops.export_scene.gltf(filepath=OUTDIR+'/models/guanxin_roads/meshes/visual.glb',export_format='GLB',export_yup=True,export_apply=True)
 
-# top-down ortho render (workbench, headless-safe)
-cam=bpy.data.cameras.new('top'); cam.type='ORTHO'; cam.ortho_scale=1350; cam.clip_end=3000
-co=bpy.data.objects.new('top',cam); scene.collection.objects.link(co)
-co.location=(170,300,1200); co.rotation_euler=(0,0,0)
-scene.camera=co
-scene.render.engine='BLENDER_WORKBENCH'
-scene.display.shading.light='FLAT'; scene.display.shading.color_type='MATERIAL'
-scene.render.resolution_x=1400; scene.render.resolution_y=1400
-scene.render.filepath=OUTDIR+'/stage2_god_view.png'
-bpy.ops.render.render(write_still=True)
 print('DONE')
+# No render here: BLENDER_WORKBENCH needs EGL and dies silently headless.
+# God-view render (Cycles CPU): blender -b <this .blend> -P scripts/render_stage3.py

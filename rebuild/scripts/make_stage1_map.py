@@ -1,4 +1,5 @@
-import json, math
+import json, math, os, sys
+ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
@@ -11,7 +12,10 @@ plt.rcParams['font.family']='Noto Serif CJK JP'
 LAT0,LON0=24.7831766,121.0178128
 def enu(lat,lon):
     return ((lon-LON0)*111320*math.cos(math.radians(LAT0)),(lat-LAT0)*111320)
-j=json.load(open('/home/hatch/workspace/goals/blender/hidden_files/osm_raw.json'))
+SRC=os.path.join(ROOT,'data','osm_raw.json')
+if not os.path.exists(SRC):
+    sys.exit('data/osm_raw.json not found (not committed); needed only to redraw the Stage 1 map.')
+j=json.load(open(SRC))
 fig,ax=plt.subplots(figsize=(13,13),dpi=180)
 ax.set_facecolor('#eef2e8'); fig.patch.set_facecolor('white')
 # boundary
@@ -64,5 +68,5 @@ ax.set_xlabel('East (m)'); ax.set_ylabel('North (m)')
 ax.set_title('Stage 1 真實比例基準圖：關新路街區（OSM 路網＋建物 footprint）\n原點=光復路×關新路，1 unit = 1 m，橘色虛線=重建範圍',fontsize=17,weight='bold')
 ax.grid(color='white',lw=.7,alpha=.8)
 plt.tight_layout()
-plt.savefig('/home/hatch/workspace/goals/blender/files/stage1_true_scale_god_view.png')
+plt.savefig(os.path.join(ROOT,'stage1_true_scale_god_view.png'))
 print('saved')

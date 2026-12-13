@@ -1,6 +1,7 @@
 import bpy, json, math, os
-DATA='/home/hatch/workspace/goals/blender/hidden_files/stage2_data.json'
-OUTDIR='/home/hatch/workspace/goals/blender/files/stage3'
+ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DATA=os.path.join(ROOT,'data','stage2_data.json')
+OUTDIR=ROOT
 os.makedirs(OUTDIR+'/models/guanxin_city/meshes',exist_ok=True)
 d=json.load(open(DATA))
 
@@ -74,7 +75,7 @@ for it in d['buildings']:
     roofs.append(([(x,y,h) for x,y in pts],[tuple(range(n))]))
 for nm,items,mk in [('building_walls',walls,'building'),('tower_walls',towers,'tower'),('roofs',roofs,'roof')]:
     v,f=merge(items); mesh_obj(nm,v,f,M[mk])
-json.dump(manifest,open(OUTDIR+'/building_manifest.json','w'),ensure_ascii=False,indent=1)
+json.dump(manifest,open(os.path.join(ROOT,'data','building_manifest.json'),'w'),ensure_ascii=False,indent=1)
 print('BUILDINGS',len(manifest),'ESTIMATED',sum(1 for m in manifest if m['source']=='estimate'))
 # sidewalks: wider ribbon under asphalt, only named/major roads
 sw=[ribbon(r['pts'],r['width']/2+2.5,0.12) for r in d['roads'] if r['width']>=8]
@@ -105,14 +106,6 @@ print('OBJECTS',len(scene.objects),'POLYGONS',tris,'ROADS',len(d['roads']))
 bpy.ops.wm.save_as_mainfile(filepath=OUTDIR+'/guanxin_stage3.blend')
 bpy.ops.export_scene.gltf(filepath=OUTDIR+'/models/guanxin_city/meshes/visual.glb',export_format='GLB',export_yup=True,export_apply=True)
 
-# top-down ortho render (workbench, headless-safe)
-cam=bpy.data.cameras.new('top'); cam.type='ORTHO'; cam.ortho_scale=1350; cam.clip_end=3000
-co=bpy.data.objects.new('top',cam); scene.collection.objects.link(co)
-co.location=(170,300,1200); co.rotation_euler=(0,0,0)
-scene.camera=co
-scene.render.engine='BLENDER_WORKBENCH'
-scene.display.shading.light='FLAT'; scene.display.shading.color_type='MATERIAL'
-scene.render.resolution_x=1400; scene.render.resolution_y=1400
-scene.render.filepath=OUTDIR+'/stage3_god_view.png'
-bpy.ops.render.render(write_still=True)
 print('DONE')
+# No render here: BLENDER_WORKBENCH needs EGL and dies silently headless.
+# God-view render (Cycles CPU): blender -b <this .blend> -P scripts/render_stage3.py

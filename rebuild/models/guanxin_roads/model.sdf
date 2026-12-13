@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<sdf version="1.9">
+  <model name="guanxin_roads">
+    <static>true</static>
+    <link name="link">
+      <visual name="visual">
+        <pose>0 0 0 1.5707963 0 0</pose>
+        <geometry><mesh>
+          <uri>model://guanxin_roads/meshes/visual.glb</uri>
+          <scale>1 1 1</scale>
+        </mesh></geometry>
+      </visual>
+      <collision name="ground">
+        <pose>170 300 -0.05 0 0 0</pose>
+        <geometry><box><size>1140 1280 0.1</size></box></geometry>
+        <surface><friction><ode><mu>0.9</mu><mu2>0.9</mu2></ode></friction></surface>
+      </collision>
+    </link>
+  </model>
+</sdf>

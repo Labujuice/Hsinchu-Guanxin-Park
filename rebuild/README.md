@@ -12,12 +12,24 @@
 
 ## 重現
 
+在 `rebuild/` 目錄下執行（腳本以自身位置推算 repo 相對路徑，
+clone 到任何位置都能跑）：
+
 ```bash
-python3 scripts/prepare_stage2.py        # OSM 原始資料 -> data/stage2_data.json
-blender -b -P scripts/build_stage3_blender.py   # 生成 .blend + visual.glb
+blender -b -P scripts/build_stage2_blender.py   # 路網 .blend + models/guanxin_roads/meshes/visual.glb
+blender -b -P scripts/build_stage3_blender.py   # 建築 .blend + models/guanxin_city/meshes/visual.glb
+blender -b guanxin_stage3.blend -P scripts/render_stage3.py   # 上帝視角＋斜視圖（Cycles CPU，headless 可跑；換 stage2 .blend 亦可）
 ```
 
-注意：.blend / .glb / render PNG 為二進位產出，未隨此 branch 上傳，
-由上述腳本在本機生成；model.sdf 引用的 meshes/visual.glb 生成後
-放到 models/guanxin_city/meshes/ 即可。腳本內路徑為產生環境的絕對
-路徑，移植時請改為 repo 相對路徑。
+輸入資料 `data/stage2_data.json` 已隨 repo 提交，不需先跑前處理。
+`scripts/prepare_stage2.py` 與 `scripts/make_stage1_map.py` 需要
+`data/osm_raw.json`（OSM/Overpass 原始下載，未提交），只有要從
+新下載的 OSM 資料重新產生 `stage2_data.json` 或重畫 Stage 1
+基準圖時才需要。
+
+.blend / .glb / render PNG 為二進位產出，未隨此 branch 上傳，
+由上述腳本在本機生成（build 腳本不做 Workbench render，
+headless 無 EGL 時會無聲失敗），生成位置即 model.sdf 引用的
+`models/<model>/meshes/visual.glb`，不需手動搬移。Gazebo 載入時
+把 `rebuild/models` 加進 `GZ_SIM_RESOURCE_PATH`，再開
+`worlds/guanxin_stage2.world` 或 `worlds/guanxin_stage3.world`。

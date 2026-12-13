@@ -1,6 +1,10 @@
-import json, math
-SRC='/home/hatch/workspace/goals/blender/hidden_files/osm_raw.json'
-OUT='/home/hatch/workspace/goals/blender/hidden_files/stage2_data.json'
+import json, math, os, sys
+ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SRC=os.path.join(ROOT,'data','osm_raw.json')
+OUT=os.path.join(ROOT,'data','stage2_data.json')
+if not os.path.exists(SRC):
+    sys.exit('data/osm_raw.json not found. It is not committed; data/stage2_data.json already is, '
+             'so this step is only needed to regenerate from a fresh OSM/Overpass download.')
 LAT0,LON0=24.7831766,121.0178128
 def enu(lat,lon):
     return [round((lon-LON0)*111320*math.cos(math.radians(LAT0)),2), round((lat-LAT0)*111320,2)]
