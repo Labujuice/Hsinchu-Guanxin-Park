@@ -177,6 +177,21 @@ def detail_car(name,spec,paint,glass,dark,lightm,tailm):
     # bumpers / lower intake
     emit('front_bumper',[box(L*0.49,0,H*0.22,0.10,W*0.80,H*0.20)],dark)
     emit('rear_bumper',[box(-L*0.49,0,H*0.24,0.10,W*0.82,H*0.22)],dark)
+
+    # window frame: beltline chrome + B-pillar following cabin side + roof rail
+    frames=[]
+    for fy in (-W*0.415,W*0.415):
+        frames.append(box(-L*0.08,fy,H*0.615,L*0.52,0.025,0.04))
+        frames.append(box(-L*0.10,fy,H*0.80,0.06,0.025,H*0.36))
+    emit('window_frames',frames,chrome)
+    # hood crease lines
+    creases=[]
+    for fy in (-W*0.26,W*0.26):
+        creases.append(box(L*0.33,fy,H*0.585,L*0.30,0.02,0.015))
+    emit('hood_creases',creases,dark)
+    # swept headlight housings angled
+    housings=[box(L*0.485,-W*0.32,H*0.50,0.16,0.44,0.13,0.35),box(L*0.485,W*0.32,H*0.50,0.16,0.44,0.13,-0.35)]
+    emit('headlight_housings',housings,dark)
     if style=='suv':  # Juniper full-width light bars front+rear
         emit('nose_panel',[box(L*0.500,0,H*0.40,0.05,W*0.66,H*0.24)],paint)
         emit('lightbar_f',[box(L*0.505,0,H*0.52,0.04,W*0.78,0.07)],lightm)
