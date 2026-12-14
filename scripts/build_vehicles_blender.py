@@ -19,13 +19,16 @@ def mat(name,color,rough=0.6,metal=0.0):
 def mesh_obj(name,verts,faces,material):
     me=bpy.data.meshes.new(name); me.from_pydata(verts,[],faces); me.update()
     ob=bpy.data.objects.new(name,me); scene.collection.objects.link(ob)
-    me.materials.append(material); return ob
+    me.materials.append(material)
+    for p in me.polygons: p.use_smooth=True
+    return ob
 
-def box(cx,cy,cz,sx,sy,sz,yaw=0):
-    c,sn=math.cos(yaw),math.sin(yaw); verts=[]
+def box(cx,cy,cz,sx,sy,sz,yaw=0,pitch=0):
+    c,sn=math.cos(yaw),math.sin(yaw); cp,sp=math.cos(pitch),math.sin(pitch); verts=[]
     for dz in (-sz/2,sz/2):
         for dx,dy in ((-sx/2,-sy/2),(sx/2,-sy/2),(sx/2,sy/2),(-sx/2,sy/2)):
-            verts.append((cx+dx*c-dy*sn,cy+dx*sn+dy*c,cz+dz))
+            px,pz=dx*cp+dz*sp,-dx*sp+dz*cp
+            verts.append((cx+px*c-dy*sn,cy+px*sn+dy*c,cz+pz))
     faces=[(3,2,1,0),(5,6,7,4),(1,5,4,0),(2,6,5,1),(3,7,6,2),(0,4,7,3)]
     return verts,faces
 
@@ -48,17 +51,44 @@ def loft(sections):
         for j in range(n):
             a=i*n+j; b=i*n+(j+1)%n; c=(i+1)*n+(j+1)%n; d=(i+1)*n+j
             faces.append((a,b,c,d))
-    faces.append(tuple(range(n-1,-1,-1)))
-    base=(len(sections)-1)*n
-    faces.append(tuple(base+i for i in range(n)))
+    # caps as centroid fans (n-gon caps triangulate badly on rounded sections)
+    for si,flip in ((0,True),(len(sections)-1,False)):
+        x,pts=sections[si]
+        cy=sum(p[0] for p in pts)/n; cz=sum(p[1] for p in pts)/n
+        ci=len(verts); verts.append((x,cy,cz)); base=si*n
+        for j in range(n):
+            a,b=base+j,base+(j+1)%n
+            faces.append((ci,b,a) if flip else (ci,a,b))
     return verts,faces
+
+
+def densify(sections,steps=4):
+    out=[]
+    def cr(p0,p1,p2,p3,t):
+        return tuple(0.5*((2*p1[k])+(-p0[k]+p2[k])*t+(2*p0[k]-5*p1[k]+4*p2[k]-p3[k])*t*t+(-p0[k]+3*p1[k]-3*p2[k]+p3[k])*t*t*t) for k in range(len(p1)))
+    flat=[(x,)+tuple(c for pt in pts for c in pt) for x,pts in sections]
+    for i in range(len(flat)-1):
+        p0=flat[max(i-1,0)];p1=flat[i];p2=flat[i+1];p3=flat[min(i+2,len(flat)-1)]
+        for j in range(steps):
+            v=cr(p0,p1,p2,p3,j/steps)
+            pts=[(v[1+2*k],v[2+2*k]) for k in range((len(v)-1)//2)]
+            out.append((v[0],pts))
+    out.append(sections[-1])
+    return out
 
 def body_sections(L,W,H,style):
     """Car body loft along X (front +X). Cross-section: 8 pts rounded rectangle-ish."""
     def sec(x,w,h,z0):
-        hw=w/2
-        return (x,[(-hw*0.82,z0),(-hw,z0+h*0.35),(-hw*0.96,z0+h*0.8),(-hw*0.6,z0+h),
-                   (hw*0.6,z0+h),(hw*0.96,z0+h*0.8),(hw,z0+h*0.35),(hw*0.82,z0)])
+        hw=w/2; pts=[]
+        for i in range(14):
+            a=math.pi*i/13  # 0..pi over the top, right to left
+            # superellipse exponent for rounded-rectangle car section
+            cy=math.cos(a); sz=math.sin(a)
+            y=hw*(abs(cy)**0.65)*(1 if cy>=0 else -1)
+            z=z0+h*(max(sz,0)**0.8)
+            pts.append((y,max(z,z0+0.02)))
+        pts.append((hw*0.8,z0)); pts.append((-hw*0.8,z0))
+        return (x,pts)
     if style=='suv':   # Model Y: tall, fastback
         return [sec(L*0.50,W*0.86,H*0.42,0.28),sec(L*0.38,W*0.98,H*0.55,0.22),
                 sec(L*0.10,W,H*0.62,0.20),sec(-L*0.25,W,H*0.66,0.20),
@@ -74,8 +104,13 @@ def body_sections(L,W,H,style):
 
 def cabin_sections(L,W,H,style):
     def sec(x,w,h,z0):
-        hw=w/2
-        return (x,[(-hw,z0),(-hw*0.92,z0+h*0.55),(-hw*0.55,z0+h),(hw*0.55,z0+h),(hw*0.92,z0+h*0.55),(hw,z0)])
+        hw=w/2; pts=[]
+        for i in range(12):
+            a=math.pi*i/11; cy=math.cos(a); sz=math.sin(a)
+            y=hw*(abs(cy)**0.7)*(1 if cy>=0 else -1)
+            pts.append((y,z0+h*(max(sz,0)**0.85)))
+        pts.append((hw*0.85,z0)); pts.append((-hw*0.85,z0))
+        return (x,pts)
     if style=='suv':
         return [sec(L*0.22,W*0.80,H*0.30,H*0.58),sec(L*0.02,W*0.84,H*0.42,H*0.58),
                 sec(-L*0.28,W*0.82,H*0.40,H*0.60),sec(-L*0.46,W*0.72,H*0.22,H*0.62)]
@@ -90,7 +125,7 @@ def interior(L,W,H):
     dark=[];seat=[];mirror=[]
     dash_y=0; dash_x=L*0.16; dash_z=H*0.62
     dark.append(box(dash_x,0,dash_z,0.35,W*0.78,0.22))
-    dark.append(box(dash_x-0.05,0,dash_z+0.16,0.06,0.34,0.20))  # center screen
+    dark.append(box(dash_x-0.05,0,dash_z+0.10,0.06,0.34,0.16))  # center screen
     # steering wheel: torus approximated by 12 boxes, left seat
     wx,wy,wz=L*0.06,-W*0.20,H*0.66
     for i in range(12):
@@ -99,14 +134,15 @@ def interior(L,W,H):
     dark.append(box(wx+0.12,wy,wz-0.05,0.28,0.06,0.06))
     for sy in (-W*0.20,W*0.20):
         seat.append(box(-L*0.08,sy,H*0.34,0.52,0.52,0.14))
-        seat.append(box(-L*0.30,sy,H*0.58,0.16,0.52,0.62))
-        seat.append(box(-L*0.32,sy,H*0.92,0.14,0.30,0.18))
+        seat.append(box(-L*0.28,sy,H*0.52,0.16,0.52,0.50))
+        seat.append(box(-L*0.30,sy,H*0.79,0.13,0.28,0.14))
     seat.append(box(-L*0.34,0,H*0.36,0.45,W*0.72,0.16))
     # mirrors: left/right + rearview
-    for sy in (-W*0.52,W*0.52):
-        mirror.append(box(L*0.14,sy,H*0.72,0.16,0.05,0.11))
-        dark.append(box(L*0.14,sy*0.94,H*0.70,0.05,0.12,0.04))
-    mirror.append(box(L*0.12,0,H*0.94,0.04,0.30,0.10))
+    for sy in (-W*0.53,W*0.53):
+        dark.append(box(L*0.15,sy,H*0.71,0.20,0.07,0.13))       # mirror housing
+        mirror.append(box(L*0.15-0.11,sy,H*0.71,0.02,0.06,0.11)) # mirror glass (rear face)
+        dark.append(box(L*0.16,sy*0.92,H*0.68,0.06,0.16,0.05))   # stalk
+    mirror.append(box(L*0.07,0,H*0.85,0.03,0.28,0.09))          # rearview, inside glass
     return dark,seat,mirror
 
 
@@ -117,10 +153,11 @@ def detail_car(name,spec,paint,glass,dark,lightm,tailm):
     arches=[]
     for fx in (spec['wheelbase']/2,-spec['wheelbase']/2):
         for fy in (-W/2-0.005,W/2+0.005):
-            n=20; r=spec['wheel_r']+0.09
-            verts=[(fx+r*math.cos(math.pi*i/n),fy,spec['wheel_r']+r*math.sin(math.pi*i/n)) for i in range(n+1)]
-            verts.append((fx,fy,spec['wheel_r']))
-            faces=[(n,i,i+1) for i in range(n)] if fy>0 else [(n,i+1,i) for i in range(n)]
+            n=20; r0=spec['wheel_r']+0.03; r1=spec['wheel_r']+0.12
+            verts=[(fx+r*math.cos(math.pi*i/n),fy,spec['wheel_r']+r*math.sin(math.pi*i/n))
+                   for r in (r0,r1) for i in range(n+1)]
+            faces=[(i,i+1,n+2+i,n+1+i) for i in range(n)] if fy>0 else \
+                  [(i,n+1+i,n+2+i,i+1) for i in range(n)]
             arches.append((verts,faces))
     emit('wheel_arches',arches,dark)
     # rocker panel + beltline trim + door handles
@@ -131,6 +168,16 @@ def detail_car(name,spec,paint,glass,dark,lightm,tailm):
         for hx in (L*0.10,-L*0.22):
             trim.append(box(hx,fy,H*0.55,0.16,0.03,0.035))
     emit('trim',trim,chrome if style!='hatch' else dark)
+    shut=[]; pillars=[]
+    for fy in (-W/2-0.002,W/2+0.002):
+        for dx in (L*0.13,-L*0.16):
+            shut.append(box(dx,fy,H*0.40,0.018,0.012,H*0.36))
+    emit('door_shutlines',shut,dark)
+    for fy in (-W*0.408,W*0.408):
+        pillars.append(box(L*0.115,fy,H*0.76,0.07,0.03,H*0.40,pitch=0.62))   # A-pillar
+        pillars.append(box(-L*0.10,fy,H*0.78,0.08,0.03,H*0.40))              # B-pillar
+        pillars.append(box(-L*0.30,fy,H*0.76,0.09,0.03,H*0.38,pitch=-0.55))  # C-pillar
+    emit('pillars',pillars,paint if style!='hatch' else dark)
     # bumpers / lower intake
     emit('front_bumper',[box(L*0.49,0,H*0.22,0.10,W*0.80,H*0.20)],dark)
     emit('rear_bumper',[box(-L*0.49,0,H*0.24,0.10,W*0.82,H*0.22)],dark)
@@ -143,11 +190,11 @@ def detail_car(name,spec,paint,glass,dark,lightm,tailm):
         emit('foglamps',[box(L*0.50,-W*0.34,H*0.24,0.05,0.22,0.10),box(L*0.50,W*0.34,H*0.24,0.05,0.22,0.10)],lightm)
     if style=='hatch':  # GR wide rear fenders + triple exhaust look + roof carbon
         fenders=[]
-        for fy in (-W/2-0.03,W/2+0.03):
-            fenders.append(box(-spec['wheelbase']/2,fy,spec['wheel_r']+0.18,1.05,0.10,0.55))
-            fenders.append(box(spec['wheelbase']/2,fy,spec['wheel_r']+0.15,0.95,0.08,0.48))
+        for fy in (-W/2-0.02,W/2+0.02):
+            fenders.append(box(-spec['wheelbase']/2,fy,spec['wheel_r']+0.34,1.02,0.09,0.24))
+            fenders.append(box(spec['wheelbase']/2,fy,spec['wheel_r']+0.32,0.92,0.08,0.22))
         emit('wide_fenders',fenders,paint)
-        emit('carbon_roof',[box(-L*0.08,0,H*0.985,L*0.36,W*0.48,0.03)],dark)
+        emit('carbon_roof',[box(-L*0.09,0,H*0.972,L*0.30,W*0.44,0.025)],dark)
         emit('exhausts',[box(-L*0.51,-0.28,0.22,0.08,0.14,0.14),box(-L*0.51,0.28,0.22,0.08,0.14,0.14)],chrome)
         emit('gr_badge',[box(L*0.51,W*0.18,H*0.42,0.03,0.16,0.08)],tailm)
 
@@ -170,8 +217,8 @@ def build_car(name,spec):
     lightm=mat('headlight',(0.95,0.96,0.90),0.2)
     tailm=mat('taillight',(0.70,0.05,0.05),0.3)
     L,W,H=spec['L'],spec['W'],spec['H']
-    v,f=loft(body_sections(L,W,H,spec['style'])); mesh_obj('body',v,f,paint)
-    v,f=loft(cabin_sections(L,W,H,spec['style'])); mesh_obj('cabin_glass',v,f,glass)
+    v,f=loft(densify(body_sections(L,W,H,spec['style']))); mesh_obj('body',v,f,paint)
+    v,f=loft(densify(cabin_sections(L,W,H,spec['style']))); mesh_obj('cabin_glass',v,f,glass)
     d,s,m=interior(L,W,H)
     emit('interior',d,dark); emit('seats',s,seatm); emit('mirrors',m,mirrorm)
     # lights, grille/bumper details, spoiler for GR
@@ -180,7 +227,9 @@ def build_car(name,spec):
     tails=[box(-L*0.495,0,H*0.52,0.06,W*0.72,0.10)]
     emit('taillight',tails,tailm)
     if spec['style']=='hatch':
-        emit('spoiler',[box(-L*0.47,0,H*0.98,0.34,W*0.80,0.06)],paint)
+        emit('spoiler',[box(-L*0.46,0,H*0.99,0.30,W*0.78,0.05),
+                        box(-L*0.44,-W*0.26,H*0.90,0.10,0.06,H*0.16),
+                        box(-L*0.44,W*0.26,H*0.90,0.10,0.06,H*0.16)],paint)
         emit('grille',[box(L*0.50,0,H*0.30,0.05,W*0.62,0.34)],dark)
     if spec['style']=='sedan':
         emit('grille',[box(L*0.50,0,H*0.36,0.05,W*0.55,0.18)],dark)
@@ -191,16 +240,19 @@ def build_car(name,spec):
     for ob in list(scene.objects): bpy.data.objects.remove(ob,do_unlink=True)
     tire=mat('tire',(0.05,0.05,0.05),0.95); rim=mat('rim',(0.70,0.72,0.75),0.3,0.8)
     r,w=spec['wheel_r'],spec['wheel_w']; n=24
-    verts=[];faces=[]
-    for yy in (-w/2,w/2):
-        verts+=[(r*math.cos(2*math.pi*i/n),yy,r*math.sin(2*math.pi*i/n)) for i in range(n)]
-    faces=[(i,(i+1)%n,(i+1)%n+n,i+n) for i in range(n)]
-    faces+=[tuple(range(n)),tuple(range(2*n-1,n-1,-1))]
+    verts=[];faces=[]; rr=r*0.60
+    for yy,rad in ((-w/2,r),(w/2,r),(-w/2,rr),(w/2,rr)):
+        verts+=[(rad*math.cos(2*math.pi*i/n),yy,rad*math.sin(2*math.pi*i/n)) for i in range(n)]
+    faces=[(i,(i+1)%n,(i+1)%n+n,i+n) for i in range(n)]                       # tread
+    faces+=[(2*n+i,2*n+(i+1)%n,(i+1)%n,i) for i in range(n)]                  # sidewall -Y
+    faces+=[(n+i,n+(i+1)%n,3*n+(i+1)%n,3*n+i) for i in range(n)]              # sidewall +Y
     mesh_obj('tire',verts,faces,tire)
     spokes=[]
-    for i in range(5):
-        a=2*math.pi*i/5
-        spokes.append(box(r*0.45*math.cos(a),0,r*0.45*math.sin(a),r*0.85,w*0.9,0.09,-a))
+    for sy in (-w*0.42,w*0.42):
+        for i in range(5):
+            a=2*math.pi*i/5
+            spokes.append(box(rr*0.5*math.cos(a),sy,rr*0.5*math.sin(a),rr*0.95,0.035,0.10,-a))
+        spokes.append(box(0,sy,0,0.16,0.04,0.16))                             # hub
     emit('rim',spokes,rim)
     bpy.ops.export_scene.gltf(filepath=os.path.join(out,'wheel.glb'),export_format='GLB',export_yup=True,export_apply=True)
     print('BUILT',name)
