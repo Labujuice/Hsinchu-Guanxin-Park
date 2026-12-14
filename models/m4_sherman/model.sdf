@@ -1,0 +1,53 @@
+<?xml version="1.0"?>
+<sdf version="1.10">
+  <model name="m4_sherman">
+    <link name="chassis">
+      <inertial><pose>0 0 0.9 0 0 0</pose><mass>30000</mass>
+        <inertia><ixx>18000</ixx><iyy>42000</iyy><izz>48000</izz></inertia></inertial>
+      <visual name="hull"><geometry><mesh><uri>model://m4_sherman/meshes/body.glb</uri></mesh></geometry></visual>
+      <collision name="hull_col"><pose>0 0 0.85 0 0 0</pose>
+        <geometry><box><size>5.7 2.55 1.7</size></box></geometry></collision>
+      <sensor name="driver_cam" type="camera">
+        <pose>1.9 -0.55 1.85 0 0 0</pose>
+        <camera><horizontal_fov>1.7</horizontal_fov><image><width>1280</width><height>720</height></image></camera>
+        <always_on>true</always_on><update_rate>30</update_rate><topic>/model/m4_sherman/driver_cam</topic>
+      </sensor>
+      <sensor name="chase_cam" type="camera">
+        <pose>-8.5 0 5.2 0 0.32 0</pose>
+        <camera><horizontal_fov>1.4</horizontal_fov><image><width>1280</width><height>720</height></image></camera>
+        <always_on>true</always_on><update_rate>30</update_rate><topic>/model/m4_sherman/chase_cam</topic>
+      </sensor>
+    </link>
+    <link name="turret">
+      <pose>0.2 0 1.55 0 0 0</pose>
+      <inertial><mass>4500</mass><inertia><ixx>2600</ixx><iyy>3400</iyy><izz>3400</izz></inertia></inertial>
+      <visual name="turret_v"><geometry><mesh><uri>model://m4_sherman/meshes/turret.glb</uri></mesh></geometry></visual>
+      <collision name="turret_col"><pose>0.3 0 0.45 0 0 0</pose>
+        <geometry><box><size>4.6 1.9 0.9</size></box></geometry></collision>
+    </link>
+    <joint name="turret_joint" type="revolute">
+      <parent>chassis</parent><child>turret</child><axis><xyz>0 0 1</xyz></axis>
+    </joint>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>turret_joint</joint_name>
+      <topic>/model/m4_sherman/turret_cmd</topic>
+      <p_gain>80000</p_gain><i_gain>0</i_gain><d_gain>12000</d_gain>
+      <cmd_max>60000</cmd_max><cmd_min>-60000</cmd_min>
+    </plugin>
+    <plugin filename="gz-sim-tracked-vehicle-system" name="gz::sim::systems::TrackedVehicle">
+      <left_track>
+        <link>chassis</link>
+        <min_velocity>-6</min_velocity><max_velocity>11</max_velocity>
+        <min_acceleration>-3</min_acceleration><max_acceleration>2</max_acceleration>
+      </left_track>
+      <right_track>
+        <link>chassis</link>
+        <min_velocity>-6</min_velocity><max_velocity>11</max_velocity>
+        <min_acceleration>-3</min_acceleration><max_acceleration>2</max_acceleration>
+      </right_track>
+      <tracks_separation>2.1</tracks_separation>
+      <tracks_height>0.84</tracks_height>
+      <topic>/model/m4_sherman/cmd_vel</topic>
+    </plugin>
+  </model>
+</sdf>

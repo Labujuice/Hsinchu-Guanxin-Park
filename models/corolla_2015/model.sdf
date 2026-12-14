@@ -1,0 +1,84 @@
+<?xml version="1.0"?>
+<sdf version="1.10">
+  <model name="corolla_2015">
+    <link name="chassis">
+      <pose>0 0 0 0 0 0</pose>
+      <inertial><pose>0 0 0.73 0 0 0</pose><mass>1320</mass>
+        <inertia><ixx>462</ixx><iyy>1452</iyy><izz>1650</izz></inertia></inertial>
+      <visual name="body"><geometry><mesh><uri>model://corolla_2015/meshes/body.glb</uri></mesh></geometry></visual>
+      <collision name="body_col"><pose>0 0 0.73 0 0 0</pose>
+        <geometry><box><size>4.44 1.67 1.24</size></box></geometry></collision>
+      <sensor name="driver_cam" type="camera">
+        <pose>0.09 -0.36 1.14 0 0 0</pose>
+        <camera><horizontal_fov>1.9</horizontal_fov><image><width>1280</width><height>720</height></image></camera>
+        <always_on>true</always_on><update_rate>30</update_rate>
+        <topic>/model/corolla_2015/driver_cam</topic>
+      </sensor>
+      <sensor name="chase_cam" type="camera">
+        <pose>-6.25 0 2.77 0 0.32 0</pose>
+        <camera><horizontal_fov>1.4</horizontal_fov><image><width>1280</width><height>720</height></image></camera>
+        <always_on>true</always_on><update_rate>30</update_rate>
+        <topic>/model/corolla_2015/chase_cam</topic>
+      </sensor>
+    </link>
+    <link name="steer_left"><pose>1.350 0.765 0.320 0 0 0</pose>
+      <inertial><mass>2</mass><inertia><ixx>0.05</ixx><iyy>0.05</iyy><izz>0.05</izz></inertia></inertial></link>
+    <link name="wheel_front_left">
+      <pose>0.000 0.000 0.000 0 0 0</pose>
+      <inertial><mass>12</mass><inertia><ixx>0.6</ixx><iyy>0.6</iyy><izz>0.6</izz></inertia></inertial>
+      <visual name="v"><geometry><mesh><uri>model://corolla_2015/meshes/wheel.glb</uri></mesh></geometry></visual>
+      <collision name="c"><geometry><cylinder><radius>0.32</radius><length>0.205</length></cylinder></geometry>
+        <surface><friction><ode><mu>1.2</mu><mu2>1.2</mu2></ode></friction></surface></collision>
+    </link>    <link name="wheel_rear_left">
+      <pose>-1.350 0.765 0.320 0 0 0</pose>
+      <inertial><mass>12</mass><inertia><ixx>0.6</ixx><iyy>0.6</iyy><izz>0.6</izz></inertia></inertial>
+      <visual name="v"><geometry><mesh><uri>model://corolla_2015/meshes/wheel.glb</uri></mesh></geometry></visual>
+      <collision name="c"><geometry><cylinder><radius>0.32</radius><length>0.205</length></cylinder></geometry>
+        <surface><friction><ode><mu>1.2</mu><mu2>1.2</mu2></ode></friction></surface></collision>
+    </link>    <link name="steer_right"><pose>1.350 -0.765 0.320 0 0 0</pose>
+      <inertial><mass>2</mass><inertia><ixx>0.05</ixx><iyy>0.05</iyy><izz>0.05</izz></inertia></inertial></link>
+    <link name="wheel_front_right">
+      <pose>0.000 0.000 0.000 0 0 0</pose>
+      <inertial><mass>12</mass><inertia><ixx>0.6</ixx><iyy>0.6</iyy><izz>0.6</izz></inertia></inertial>
+      <visual name="v"><geometry><mesh><uri>model://corolla_2015/meshes/wheel.glb</uri></mesh></geometry></visual>
+      <collision name="c"><geometry><cylinder><radius>0.32</radius><length>0.205</length></cylinder></geometry>
+        <surface><friction><ode><mu>1.2</mu><mu2>1.2</mu2></ode></friction></surface></collision>
+    </link>    <link name="wheel_rear_right">
+      <pose>-1.350 -0.765 0.320 0 0 0</pose>
+      <inertial><mass>12</mass><inertia><ixx>0.6</ixx><iyy>0.6</iyy><izz>0.6</izz></inertia></inertial>
+      <visual name="v"><geometry><mesh><uri>model://corolla_2015/meshes/wheel.glb</uri></mesh></geometry></visual>
+      <collision name="c"><geometry><cylinder><radius>0.32</radius><length>0.205</length></cylinder></geometry>
+        <surface><friction><ode><mu>1.2</mu><mu2>1.2</mu2></ode></friction></surface></collision>
+    </link>    <joint name="steer_left_joint" type="revolute">
+      <parent>chassis</parent><child>steer_left</child><axis><xyz>0 0 1</xyz>
+      <limit><lower>-0.6</lower><upper>0.6</upper></limit></axis></joint>
+    <joint name="wheel_front_left_joint" type="revolute">
+      <parent>steer_left</parent><child>wheel_front_left</child><axis><xyz>0 1 0</xyz></axis></joint>
+    <joint name="wheel_rear_left_joint" type="revolute">
+      <parent>chassis</parent><child>wheel_rear_left</child><axis><xyz>0 1 0</xyz></axis></joint>
+    <joint name="steer_right_joint" type="revolute">
+      <parent>chassis</parent><child>steer_right</child><axis><xyz>0 0 1</xyz>
+      <limit><lower>-0.6</lower><upper>0.6</upper></limit></axis></joint>
+    <joint name="wheel_front_right_joint" type="revolute">
+      <parent>steer_right</parent><child>wheel_front_right</child><axis><xyz>0 1 0</xyz></axis></joint>
+    <joint name="wheel_rear_right_joint" type="revolute">
+      <parent>chassis</parent><child>wheel_rear_right</child><axis><xyz>0 1 0</xyz></axis></joint>
+
+    <plugin filename="gz-sim-ackermann-steering-system" name="gz::sim::systems::AckermannSteering">
+      <left_joint>steer_left_joint</left_joint>
+      <right_joint>steer_right_joint</right_joint>
+      <left_wheel_joint>wheel_rear_left_joint</left_wheel_joint>
+      <right_wheel_joint>wheel_rear_right_joint</right_wheel_joint>
+      <kingpin_width>1.530</kingpin_width>
+      <wheel_base>2.700</wheel_base>
+      <wheel_separation>1.530</wheel_separation>
+      <wheel_radius>0.32</wheel_radius>
+      <max_steer_angle>0.6</max_steer_angle>
+      <min_velocity>-17.5</min_velocity>
+      <max_velocity>50.0</max_velocity>
+      <min_acceleration>-5.1</min_acceleration>
+      <max_acceleration>3.2</max_acceleration>
+      <topic>/model/corolla_2015/cmd_vel</topic>
+    </plugin>
+  </model>
+</sdf>

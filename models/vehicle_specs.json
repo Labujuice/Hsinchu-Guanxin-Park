@@ -1,0 +1,56 @@
+{
+ "model_y_juniper": {
+  "L": 4.79,
+  "W": 1.92,
+  "H": 1.62,
+  "wheelbase": 2.89,
+  "track": 1.64,
+  "wheel_r": 0.36,
+  "wheel_w": 0.255,
+  "style": "suv",
+  "color": [
+   0.75,
+   0.76,
+   0.78
+  ],
+  "max_speed": 55.6,
+  "accel": 5.5,
+  "max_steer": 0.55
+ },
+ "corolla_2015": {
+  "L": 4.63,
+  "W": 1.78,
+  "H": 1.46,
+  "wheelbase": 2.7,
+  "track": 1.53,
+  "wheel_r": 0.32,
+  "wheel_w": 0.205,
+  "style": "sedan",
+  "color": [
+   0.55,
+   0.08,
+   0.08
+  ],
+  "max_speed": 50.0,
+  "accel": 3.2,
+  "max_steer": 0.6
+ },
+ "gr_yaris": {
+  "L": 4.0,
+  "W": 1.81,
+  "H": 1.46,
+  "wheelbase": 2.56,
+  "track": 1.54,
+  "wheel_r": 0.33,
+  "wheel_w": 0.225,
+  "style": "hatch",
+  "color": [
+   0.92,
+   0.92,
+   0.92
+  ],
+  "max_speed": 64.0,
+  "accel": 6.2,
+  "max_steer": 0.62
+ }
+}
