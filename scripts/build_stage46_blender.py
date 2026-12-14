@@ -888,7 +888,7 @@ emit('road_hole_fill',fill,'asphalt')
 print('HOLE FILL discs',len(fill))
 
 # Infill townhouses where OSM footprints are missing (west old settlement etc.)
-infill=[];infill_roofs=[];placed_pts=[]
+infill=[];infill_roofs=[];infill_cols=[];placed_pts=[]
 for r in d['roads']:
     if r['width']<7: continue
     for x,y,yaw in along(r['pts'],24.0):
@@ -904,9 +904,27 @@ for r in d['roads']:
             h=random.choice([9.6,12.8,12.8,16.0])
             infill.append(box(bx,by,h/2,11,10,h,yaw))
             infill_roofs.append(box(bx,by,h+0.15,11.2,10.2,0.3,yaw))
+            infill_cols.append((bx,by,h/2,11.0,10.0,h,yaw))
             placed_pts.append((bx,by))
 emit('infill_buildings',infill,'building'); emit('infill_roofs',infill_roofs,'roof')
 print('INFILL BUILDINGS',len(infill))
+
+# Sync infill collision boxes into guanxin_city/model.sdf so physics matches visual
+import re as _re
+_sdf_path=os.path.join(OUTDIR,'src','guanxin_sim','models','guanxin_city','model.sdf')
+_sdf_txt=open(_sdf_path,encoding='utf-8').read()
+_begin='<!-- INFILL_COLLISIONS_BEGIN -->'
+_end='<!-- INFILL_COLLISIONS_END -->'
+if _begin not in _sdf_txt or _end not in _sdf_txt:
+    raise RuntimeError(f'Missing infill collision markers in {_sdf_path}')
+_col_lines=[
+    f'      <collision name="infill_{i}"><pose>{bx:.2f} {by:.2f} {cz:.2f} 0 0 {yaw:.4f}</pose><geometry><box><size>{sx:.1f} {sy:.1f} {sz:.2f}</size></box></geometry></collision>'
+    for i,(bx,by,cz,sx,sy,sz,yaw) in enumerate(infill_cols)
+]
+_block=_begin+'\n'+'\n'.join(_col_lines)+'\n      '+_end
+_sdf_new=_re.sub(_re.escape(_begin)+r'.*?'+_re.escape(_end),_block,_sdf_txt,flags=_re.DOTALL)
+open(_sdf_path,'w',encoding='utf-8').write(_sdf_new)
+print('INFILL COLLISIONS WRITTEN',len(infill_cols))
 
 # stats
 tris=sum(len(o.data.polygons) for o in scene.objects if o.type=='MESH')
