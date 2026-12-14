@@ -2,7 +2,11 @@
 
 以 **真實地理座標（OSM ENU 公尺）→ Blender 程序化建模 → GLB → Gazebo SDF** 管線建構的新竹市東區「關新路街區」（光復路一段／新莊街／關東路／新莊車站圍成的範圍，含關新公園／日光公園）。
 
-> **專案現況**：自 `1214_officially_rebuild` 起，原先手排的舊 SDF 世界（原點偏離真實路口約 352 m、主軸方位差 15.3°）及可駕駛載具已全面移除，改以 Blender 重建管線為主力，優先把真實街區環境校準到位。舊版內容完整保留在 `main` 分支的 Git 歷史中。
+> [!IMPORTANT]
+> **執行前必讀（Fresh Clone 無法直接跑）**
+> 1. **只版控 Blender 建模腳本與資料，不提交 `.blend` / `.glb`**：為了維持 repo 體積與版控單純，所有二進位網格（`*.blend`、`src/guanxin_sim/models/*/meshes/*.glb`）皆列入 `.gitignore`。**執行 Gazebo 前請先在主機安裝 Blender 與 `fonts-noto-cjk` 並完成編譯**（`blender -b -P scripts/build_stage46_blender.py` 或 `bash run.sh --build --local`）。
+> 2. **Docker 容器內不含 Blender、`scripts/`、`data/`**：`run.sh` Docker 模式只掛載 `./src:/ros2_ws/src`，無法在容器內重新編譯 GLB，請先在主機編譯好再啟動 Docker。
+> 3. **專案現況**：自 `1214_officially_rebuild` 起，原先手排的舊 SDF 世界（原點偏離真實路口約 352 m、主軸方位差 15.3°）及可駕駛載具已全面移除，改以 Blender 重建管線為主力，優先把真實街區環境校準到位。舊版內容完整保留在 `main` 分支的 Git 歷史中。
 
 ---
 
@@ -25,7 +29,7 @@ flowchart LR
 - **Stage 2**：252 段路網實體（[stage2_report.md](docs/stage2_report.md)）
 - **Stage 3**：155 棟建築 massing＋collision box（[stage3_report.md](docs/stage3_report.md)）
 - **Stage 4+5**：立面窗面、鐵路高架／車站量體、招牌雨遮、街景家具（[stage45_report.md](docs/stage45_report.md)）
-- **Stage 4.5 細化（現行主力）**：田野調查與街景巡覽驅動建模——六家線道碴雙線軌道／新莊站／EMU600、關新公園遊具與植栽、關新路中央分隔島與停車格、斑馬線／紅綠燈／電線桿／機車排、建築外牆貼合招牌（含康是美立柱與麥當勞 M 立柱）、OSM 缺漏區透天厝 infill、法線與道路空洞修正（[stage46_report.md](docs/stage46_report.md)）
+- **Stage 4.5 細化（現行主力）**：田野調查與街景巡覽驅動建模——六家線道碴雙線軌道／新莊站／EMU600、關新公園遊具與植栽、關新路中央分隔島與停車格、斑馬線／紅綠燈／電線桿／機車排、建築外牆貼合招牌（含康是美立柱與麥當勞 M 立柱）、OSM 缺漏區透天厝 infill（173 棟，並自動同步 `<collision>` 至 `model.sdf`）、法線與道路空洞修正（[stage46_report.md](docs/stage46_report.md)）
 
 ---
 
@@ -60,7 +64,7 @@ Hsinchu-Guanxin-Park/
 │       │   ├── guanxin_roads.sdf   # 純路網檢視世界（guanxin_roads）
 │       │   └── guanxin_verify.sdf  # 無頭相機驗證世界（播放時存圖到 frames_top/frames_oblique）
 │       └── models/
-│           ├── guanxin_city/       # 完整街區（model.sdf 含地面與 155 棟碰撞箱 + visual.glb）
+│           ├── guanxin_city/       # 完整街區（model.sdf 含地面 + 155 棟 OSM + 173 棟 infill 碰撞箱 + visual.glb）
 │           └── guanxin_roads/      # 純路網（model.sdf + visual.glb）
 ├── docs/                           # 重建報告、田野調查與實景參考圖
 │   ├── stage*_report.md            # 各階段建置報告
@@ -139,12 +143,18 @@ GZ_SIM_RESOURCE_PATH="$(pwd)/src/guanxin_sim/models" gz sim src/guanxin_sim/worl
 | :--- | :--- |
 | `--local` / `-l` | 使用本機 `gz sim`（不進 Docker） |
 | `--docker` / `-d` | 使用 Docker 容器啟動（預設） |
-| `--build` / `-b` | 啟動前先執行 Blender 重建對應 GLB |
+| `--build` / `-b` | 啟動前先於主機執行 Blender 編譯對應 GLB（同時檢查 Blender 與 Noto CJK 字型） |
+| `--rebuild-ws` | Docker 模式下強制重新執行 `colcon build`（預設僅在尚未安裝或缺少 GLB 連結時建置） |
 | `--roads` | 載入純路網世界 `guanxin_roads.sdf` |
 | `--verify` | 載入相機驗證世界 `guanxin_verify.sdf`（預設暫停避免持續寫圖） |
 | `--paused` / `-p` | 以暫停狀態啟動 |
 | `--run` / `-r` | 啟動後立即開始模擬 |
 | `bash` | 進入 Docker 容器互動終端 |
+
+`run.sh` 會在啟動前自動檢查目標 GLB 是否存在，以及是否舊於對應的 `scripts/build_stage*.py` 或 `data/*.json`：
+- 缺少 GLB 時會直接停止並提示安裝/編譯指令（`--build`）。
+- 來源檔較新時會顯示警告，建議加上 `--build` 重新編譯以確保視覺網格與 collision 一致。
+- Docker 模式只掛載 `./src:/ros2_ws/src`（容器內不含 Blender、`scripts/`、`data/`），因此 `--build` 一律在主機執行。
 
 或使用 ROS 2 launch / Docker Compose：
 
