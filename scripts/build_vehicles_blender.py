@@ -16,11 +16,12 @@ def mat(name,color,rough=0.6,metal=0.0):
     b.inputs['Metallic'].default_value=metal
     return m
 
-def mesh_obj(name,verts,faces,material):
+def mesh_obj(name,verts,faces,material,smooth_upto=None):
     me=bpy.data.meshes.new(name); me.from_pydata(verts,[],faces); me.update()
     ob=bpy.data.objects.new(name,me); scene.collection.objects.link(ob)
     me.materials.append(material)
-    for p in me.polygons: p.use_smooth=True
+    for i,p in enumerate(me.polygons):
+        p.use_smooth=(smooth_upto is None or i<smooth_upto)
     return ob
 
 def box(cx,cy,cz,sx,sy,sz,yaw=0,pitch=0):
@@ -40,7 +41,7 @@ def merge(items):
 
 def emit(name,items,material):
     if items:
-        v,f=merge(items); return mesh_obj(name,v,f,material)
+        v,f=merge(items); return mesh_obj(name,v,f,material,smooth_upto=0)
 
 def loft(sections):
     """sections: list of (x, [(y,z),...]) same point count, CCW seen from +X. Returns verts,faces with caps."""
@@ -173,10 +174,11 @@ def detail_car(name,spec,paint,glass,dark,lightm,tailm):
         for dx in (L*0.13,-L*0.16):
             shut.append(box(dx,fy,H*0.40,0.018,0.012,H*0.36))
     emit('door_shutlines',shut,dark)
-    for fy in (-W*0.408,W*0.408):
-        pillars.append(box(L*0.115,fy,H*0.76,0.07,0.03,H*0.40,pitch=0.62))   # A-pillar
-        pillars.append(box(-L*0.10,fy,H*0.78,0.08,0.03,H*0.40))              # B-pillar
-        pillars.append(box(-L*0.30,fy,H*0.76,0.09,0.03,H*0.38,pitch=-0.55))  # C-pillar
+    for sgn in (-1,1):
+        for px,pitch in ((L*0.115,0.55),(-L*0.10,0.0),(-L*0.30,-0.50)):  # A/B/C pillars
+            for t,yf in ((0.12,0.406),(0.38,0.398),(0.64,0.372),(0.86,0.318)):
+                pillars.append(box(px+pitch*(t-0.5)*H*0.42,sgn*W*yf,H*(0.58+0.42*t),
+                                   0.075,0.028,H*0.115,pitch=pitch))
     emit('pillars',pillars,paint if style!='hatch' else dark)
     # bumpers / lower intake
     emit('front_bumper',[box(L*0.49,0,H*0.22,0.10,W*0.80,H*0.20)],dark)
@@ -191,10 +193,10 @@ def detail_car(name,spec,paint,glass,dark,lightm,tailm):
     if style=='hatch':  # GR wide rear fenders + triple exhaust look + roof carbon
         fenders=[]
         for fy in (-W/2-0.02,W/2+0.02):
-            fenders.append(box(-spec['wheelbase']/2,fy,spec['wheel_r']+0.34,1.02,0.09,0.24))
-            fenders.append(box(spec['wheelbase']/2,fy,spec['wheel_r']+0.32,0.92,0.08,0.22))
+            fenders.append(box(-spec['wheelbase']/2,fy,spec['wheel_r']+0.30,1.02,0.09,0.18))
+            fenders.append(box(spec['wheelbase']/2,fy,spec['wheel_r']+0.29,0.92,0.08,0.17))
         emit('wide_fenders',fenders,paint)
-        emit('carbon_roof',[box(-L*0.09,0,H*0.972,L*0.30,W*0.44,0.025)],dark)
+        emit('carbon_roof',[box(-L*0.09,0,H*0.978,L*0.24,W*0.34,0.02)],dark)
         emit('exhausts',[box(-L*0.51,-0.28,0.22,0.08,0.14,0.14),box(-L*0.51,0.28,0.22,0.08,0.14,0.14)],chrome)
         emit('gr_badge',[box(L*0.51,W*0.18,H*0.42,0.03,0.16,0.08)],tailm)
 
@@ -217,8 +219,8 @@ def build_car(name,spec):
     lightm=mat('headlight',(0.95,0.96,0.90),0.2)
     tailm=mat('taillight',(0.70,0.05,0.05),0.3)
     L,W,H=spec['L'],spec['W'],spec['H']
-    v,f=loft(densify(body_sections(L,W,H,spec['style']))); mesh_obj('body',v,f,paint)
-    v,f=loft(densify(cabin_sections(L,W,H,spec['style']))); mesh_obj('cabin_glass',v,f,glass)
+    v,f=loft(densify(body_sections(L,W,H,spec['style']))); mesh_obj('body',v,f,paint,smooth_upto=len(f)-2)
+    v,f=loft(densify(cabin_sections(L,W,H,spec['style']))); mesh_obj('cabin_glass',v,f,glass,smooth_upto=len(f)-2)
     d,s,m=interior(L,W,H)
     emit('interior',d,dark); emit('seats',s,seatm); emit('mirrors',m,mirrorm)
     # lights, grille/bumper details, spoiler for GR
@@ -227,9 +229,9 @@ def build_car(name,spec):
     tails=[box(-L*0.495,0,H*0.52,0.06,W*0.72,0.10)]
     emit('taillight',tails,tailm)
     if spec['style']=='hatch':
-        emit('spoiler',[box(-L*0.46,0,H*0.99,0.30,W*0.78,0.05),
-                        box(-L*0.44,-W*0.26,H*0.90,0.10,0.06,H*0.16),
-                        box(-L*0.44,W*0.26,H*0.90,0.10,0.06,H*0.16)],paint)
+        emit('spoiler',[box(-L*0.46,0,H*0.965,0.30,W*0.78,0.05),
+                        box(-L*0.44,-W*0.26,H*0.89,0.10,0.06,H*0.12),
+                        box(-L*0.44,W*0.26,H*0.89,0.10,0.06,H*0.12)],paint)
         emit('grille',[box(L*0.50,0,H*0.30,0.05,W*0.62,0.34)],dark)
     if spec['style']=='sedan':
         emit('grille',[box(L*0.50,0,H*0.36,0.05,W*0.55,0.18)],dark)
@@ -246,7 +248,7 @@ def build_car(name,spec):
     faces=[(i,(i+1)%n,(i+1)%n+n,i+n) for i in range(n)]                       # tread
     faces+=[(2*n+i,2*n+(i+1)%n,(i+1)%n,i) for i in range(n)]                  # sidewall -Y
     faces+=[(n+i,n+(i+1)%n,3*n+(i+1)%n,3*n+i) for i in range(n)]              # sidewall +Y
-    mesh_obj('tire',verts,faces,tire)
+    mesh_obj('tire',verts,faces,tire,smooth_upto=n)
     spokes=[]
     for sy in (-w*0.42,w*0.42):
         for i in range(5):
@@ -266,7 +268,7 @@ def build_tank():
           (1.2,[(-1.15,0.4),(-1.3,0.95),(-1.2,1.55),(1.2,1.55),(1.3,0.95),(1.15,0.4)]),
           (-2.2,[(-1.15,0.4),(-1.3,0.95),(-1.2,1.55),(1.2,1.55),(1.3,0.95),(1.15,0.4)]),
           (-2.9,[(-0.95,0.5),(-1.15,0.95),(-1.0,1.4),(1.0,1.4),(1.15,0.95),(0.95,0.5)])]
-    v,f=loft(hull); mesh_obj('hull',v,f,olive)
+    v,f=loft(hull); mesh_obj('hull',v,f,olive,smooth_upto=0)
     tracks=[box(0,-1.05,0.42,5.4,0.55,0.84),box(0,1.05,0.42,5.4,0.55,0.84)]
     emit('tracks',tracks,dark)
     wheels=[]
@@ -285,7 +287,7 @@ def build_tank():
     tur=[(1.05,[(-0.55,0.0),(-0.85,0.35),(-0.6,0.75),(0.6,0.75),(0.85,0.35),(0.55,0.0)]),
          (0.2,[(-0.85,0.0),(-1.0,0.4),(-0.75,0.85),(0.75,0.85),(1.0,0.4),(0.85,0.0)]),
          (-1.15,[(-0.7,0.0),(-0.9,0.35),(-0.65,0.7),(0.65,0.7),(0.9,0.35),(0.7,0.0)])]
-    v,f=loft(tur); mesh_obj('turret',v,f,olive)
+    v,f=loft(tur); mesh_obj('turret',v,f,olive,smooth_upto=0)
     barrel=[box(2.6,0,0.45,3.4,0.16,0.16),box(1.15,0,0.45,0.5,0.42,0.42),
             box(-0.3,-0.35,0.92,0.55,0.55,0.14),box(0.35,0.45,0.95,0.4,0.4,0.18),
             box(0.9,0.35,0.85,0.7,0.12,0.12)]
