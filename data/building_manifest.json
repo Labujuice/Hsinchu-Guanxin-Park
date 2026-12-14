@@ -1,0 +1,1862 @@
+[
+ {
+  "name": "",
+  "levels": 15.0,
+  "height_m": 48.0,
+  "source": "osm_levels",
+  "bbox": [
+   -87.21,
+   693.07,
+   -53.02,
+   727.09
+  ]
+ },
+ {
+  "name": "佳泰御景",
+  "levels": 14.0,
+  "height_m": 44.8,
+  "source": "osm_levels",
+  "bbox": [
+   -86.04,
+   780.06,
+   -33.72,
+   835.8
+  ]
+ },
+ {
+  "name": "",
+  "levels": 20.0,
+  "height_m": 64.0,
+  "source": "osm_levels",
+  "bbox": [
+   -50.58,
+   668.15,
+   -16.02,
+   714.06
+  ]
+ },
+ {
+  "name": "喬立悅容",
+  "levels": 14.0,
+  "height_m": 44.8,
+  "source": "osm_levels",
+  "bbox": [
+   129.68,
+   104.11,
+   166.63,
+   138.13
+  ]
+ },
+ {
+  "name": "雲崗二期",
+  "levels": 11.0,
+  "height_m": 35.2,
+  "source": "osm_levels",
+  "bbox": [
+   -56.42,
+   641.27,
+   -34.13,
+   660.68
+  ]
+ },
+ {
+  "name": "創遊美人",
+  "levels": 3.0,
+  "height_m": 9.6,
+  "source": "osm_levels",
+  "bbox": [
+   -105.28,
+   521.61,
+   -33.72,
+   586.13
+  ]
+ },
+ {
+  "name": "創遊美人",
+  "levels": 3.0,
+  "height_m": 9.6,
+  "source": "osm_levels",
+  "bbox": [
+   -142.69,
+   535.44,
+   -103.11,
+   604.57
+  ]
+ },
+ {
+  "name": "",
+  "levels": 14.0,
+  "height_m": 44.8,
+  "source": "osm_levels",
+  "bbox": [
+   -142.64,
+   205.22,
+   -85.93,
+   247.49
+  ]
+ },
+ {
+  "name": "藍海商辦",
+  "levels": 18.0,
+  "height_m": 57.6,
+  "source": "osm_levels",
+  "bbox": [
+   -16.5,
+   156.82,
+   30.71,
+   206.38
+  ]
+ },
+ {
+  "name": "月影國際會館",
+  "levels": 13.0,
+  "height_m": 41.6,
+  "source": "osm_levels",
+  "bbox": [
+   3.51,
+   195.48,
+   61.69,
+   241.26
+  ]
+ },
+ {
+  "name": "",
+  "levels": 6.0,
+  "height_m": 19.2,
+  "source": "osm_levels",
+  "bbox": [
+   56.88,
+   266.74,
+   87.81,
+   300.65
+  ]
+ },
+ {
+  "name": "",
+  "levels": 7.0,
+  "height_m": 22.4,
+  "source": "osm_levels",
+  "bbox": [
+   37.97,
+   275.21,
+   67.32,
+   308.55
+  ]
+ },
+ {
+  "name": "",
+  "levels": 6.0,
+  "height_m": 19.2,
+  "source": "osm_levels",
+  "bbox": [
+   21.54,
+   283.4,
+   49.17,
+   315.93
+  ]
+ },
+ {
+  "name": "",
+  "levels": 6.0,
+  "height_m": 19.2,
+  "source": "osm_levels",
+  "bbox": [
+   1.79,
+   290.63,
+   32.82,
+   324.73
+  ]
+ },
+ {
+  "name": "",
+  "levels": 14.0,
+  "height_m": 44.8,
+  "source": "osm_levels",
+  "bbox": [
+   -91.25,
+   173.43,
+   -12.21,
+   225.21
+  ]
+ },
+ {
+  "name": "",
+  "levels": 14.0,
+  "height_m": 44.8,
+  "source": "osm_levels",
+  "bbox": [
+   -127.1,
+   238.37,
+   -72.39,
+   280.15
+  ]
+ },
+ {
+  "name": "",
+  "levels": 14.0,
+  "height_m": 44.8,
+  "source": "osm_levels",
+  "bbox": [
+   -76.14,
+   205.25,
+   0.54,
+   255.59
+  ]
+ },
+ {
+  "name": "山燕逸園",
+  "levels": 8.0,
+  "height_m": 25.6,
+  "source": "osm_levels",
+  "bbox": [
+   15.38,
+   764.94,
+   75.1,
+   839.65
+  ]
+ },
+ {
+  "name": "青雲加油站",
+  "levels": 1.0,
+  "height_m": 3.5,
+  "source": "osm_levels",
+  "bbox": [
+   198.3,
+   666.71,
+   223.94,
+   706.96
+  ]
+ },
+ {
+  "name": "三禾硯",
+  "levels": 9.0,
+  "height_m": 28.8,
+  "source": "osm_levels",
+  "bbox": [
+   -320.55,
+   734.17,
+   -283.25,
+   777.59
+  ]
+ },
+ {
+  "name": "",
+  "levels": 23.0,
+  "height_m": 73.6,
+  "source": "osm_levels",
+  "bbox": [
+   -354.69,
+   801.62,
+   -284.26,
+   858.86
+  ]
+ },
+ {
+  "name": "",
+  "levels": 23.0,
+  "height_m": 73.6,
+  "source": "osm_levels",
+  "bbox": [
+   -313.28,
+   831.35,
+   -270.7,
+   867.46
+  ]
+ },
+ {
+  "name": "",
+  "levels": 23.0,
+  "height_m": 73.6,
+  "source": "osm_levels",
+  "bbox": [
+   -325.01,
+   874.96,
+   -290.82,
+   907.69
+  ]
+ },
+ {
+  "name": "",
+  "levels": 23.0,
+  "height_m": 73.6,
+  "source": "osm_levels",
+  "bbox": [
+   -287.19,
+   879.94,
+   -246.9,
+   915.62
+  ]
+ },
+ {
+  "name": "關東市場",
+  "levels": 5.0,
+  "height_m": 16.0,
+  "source": "osm_levels",
+  "bbox": [
+   417.43,
+   -106.04,
+   472.96,
+   -78.91
+  ]
+ },
+ {
+  "name": "鼎盛十里",
+  "levels": 3.0,
+  "height_m": 9.6,
+  "source": "osm_levels",
+  "bbox": [
+   144.66,
+   176.12,
+   191.71,
+   220.56
+  ]
+ },
+ {
+  "name": "",
+  "levels": 2.0,
+  "height_m": 6.4,
+  "source": "osm_levels",
+  "bbox": [
+   99.03,
+   211.85,
+   132.01,
+   238.87
+  ]
+ },
+ {
+  "name": "",
+  "levels": 4.0,
+  "height_m": 12.8,
+  "source": "osm_levels",
+  "bbox": [
+   89.35,
+   177.27,
+   154.71,
+   230.43
+  ]
+ },
+ {
+  "name": "麥當勞",
+  "levels": 1.0,
+  "height_m": 3.5,
+  "source": "osm_levels",
+  "bbox": [
+   85.01,
+   164.76,
+   112.79,
+   186.74
+  ]
+ },
+ {
+  "name": "早餐店",
+  "levels": 3,
+  "height_m": 9.6,
+  "source": "estimate",
+  "bbox": [
+   624.53,
+   -271.11,
+   632.62,
+   -259.04
+  ]
+ },
+ {
+  "name": "",
+  "levels": 3,
+  "height_m": 9.6,
+  "source": "estimate",
+  "bbox": [
+   641.52,
+   -253.75,
+   656.62,
+   -239.74
+  ]
+ },
+ {
+  "name": "",
+  "levels": 2.0,
+  "height_m": 6.4,
+  "source": "osm_levels",
+  "bbox": [
+   -136.98,
+   295.06,
+   -66.13,
+   334.03
+  ]
+ },
+ {
+  "name": "",
+  "levels": 21.0,
+  "height_m": 67.2,
+  "source": "osm_levels",
+  "bbox": [
+   -91.54,
+   270.13,
+   -44.27,
+   307.6
+  ]
+ },
+ {
+  "name": "新竹老爺大酒店",
+  "levels": 7,
+  "height_m": 22.4,
+  "source": "estimate",
+  "bbox": [
+   251.16,
+   -196.12,
+   282.65,
+   -152.63
+  ]
+ },
+ {
+  "name": "",
+  "levels": 21.0,
+  "height_m": 67.2,
+  "source": "osm_levels",
+  "bbox": [
+   152.05,
+   500.06,
+   188.96,
+   537.1
+  ]
+ },
+ {
+  "name": "",
+  "levels": 21.0,
+  "height_m": 67.2,
+  "source": "osm_levels",
+  "bbox": [
+   135.23,
+   451.17,
+   171.7,
+   486.26
+  ]
+ },
+ {
+  "name": "",
+  "levels": 2.0,
+  "height_m": 6.4,
+  "source": "osm_levels",
+  "bbox": [
+   198.72,
+   406.46,
+   300.55,
+   498.99
+  ]
+ },
+ {
+  "name": "",
+  "levels": 20.0,
+  "height_m": 64.0,
+  "source": "osm_levels",
+  "bbox": [
+   215.79,
+   339.66,
+   250.52,
+   379.69
+  ]
+ },
+ {
+  "name": "",
+  "levels": 24.0,
+  "height_m": 76.8,
+  "source": "osm_levels",
+  "bbox": [
+   159.11,
+   359.07,
+   211.54,
+   423.24
+  ]
+ },
+ {
+  "name": "",
+  "levels": 11.0,
+  "height_m": 35.2,
+  "source": "osm_levels",
+  "bbox": [
+   198.8,
+   592.59,
+   228.4,
+   622.22
+  ]
+ },
+ {
+  "name": "",
+  "levels": 11.0,
+  "height_m": 35.2,
+  "source": "osm_levels",
+  "bbox": [
+   182.72,
+   564.28,
+   214.12,
+   595.23
+  ]
+ },
+ {
+  "name": "中陽樓擇院",
+  "levels": 18.0,
+  "height_m": 57.6,
+  "source": "osm_levels",
+  "bbox": [
+   224.08,
+   541.16,
+   262.2,
+   581.01
+  ]
+ },
+ {
+  "name": "",
+  "levels": 5.0,
+  "height_m": 16.0,
+  "source": "osm_levels",
+  "bbox": [
+   164.74,
+   516.7,
+   237.26,
+   574.58
+  ]
+ },
+ {
+  "name": "",
+  "levels": 7,
+  "height_m": 22.4,
+  "source": "estimate",
+  "bbox": [
+   304.56,
+   466.89,
+   346.71,
+   519.95
+  ]
+ },
+ {
+  "name": "",
+  "levels": 14.0,
+  "height_m": 44.8,
+  "source": "osm_levels",
+  "bbox": [
+   192.8,
+   128.12,
+   226.66,
+   165.07
+  ]
+ },
+ {
+  "name": "",
+  "levels": 14.0,
+  "height_m": 44.8,
+  "source": "osm_levels",
+  "bbox": [
+   228.16,
+   139.61,
+   265.39,
+   174.62
+  ]
+ },
+ {
+  "name": "",
+  "levels": 26.0,
+  "height_m": 83.2,
+  "source": "osm_levels",
+  "bbox": [
+   220.1,
+   201.95,
+   245.08,
+   237.08
+  ]
+ },
+ {
+  "name": "",
+  "levels": 26.0,
+  "height_m": 83.2,
+  "source": "osm_levels",
+  "bbox": [
+   241.72,
+   266.34,
+   271.0,
+   304.14
+  ]
+ },
+ {
+  "name": "",
+  "levels": 26.0,
+  "height_m": 83.2,
+  "source": "osm_levels",
+  "bbox": [
+   253.78,
+   218.13,
+   298.89,
+   259.83
+  ]
+ },
+ {
+  "name": "",
+  "levels": 2.0,
+  "height_m": 6.4,
+  "source": "osm_levels",
+  "bbox": [
+   230.63,
+   234.46,
+   251.49,
+   270.53
+  ]
+ },
+ {
+  "name": "",
+  "levels": 6.0,
+  "height_m": 19.2,
+  "source": "osm_levels",
+  "bbox": [
+   279.68,
+   358.39,
+   306.11,
+   382.85
+  ]
+ },
+ {
+  "name": "",
+  "levels": 14.0,
+  "height_m": 44.8,
+  "source": "osm_levels",
+  "bbox": [
+   304.09,
+   334.76,
+   337.12,
+   362.67
+  ]
+ },
+ {
+  "name": "",
+  "levels": 14.0,
+  "height_m": 44.8,
+  "source": "osm_levels",
+  "bbox": [
+   323.57,
+   298.69,
+   355.37,
+   329.79
+  ]
+ },
+ {
+  "name": "",
+  "levels": 14.0,
+  "height_m": 44.8,
+  "source": "osm_levels",
+  "bbox": [
+   259.39,
+   324.69,
+   298.35,
+   361.09
+  ]
+ },
+ {
+  "name": "",
+  "levels": 14.0,
+  "height_m": 44.8,
+  "source": "osm_levels",
+  "bbox": [
+   292.7,
+   308.72,
+   325.26,
+   331.21
+  ]
+ },
+ {
+  "name": "",
+  "levels": 2.0,
+  "height_m": 6.4,
+  "source": "osm_levels",
+  "bbox": [
+   160.43,
+   471.67,
+   201.5,
+   517.53
+  ]
+ },
+ {
+  "name": "",
+  "levels": 24.0,
+  "height_m": 76.8,
+  "source": "osm_levels",
+  "bbox": [
+   201.75,
+   415.03,
+   239.14,
+   452.73
+  ]
+ },
+ {
+  "name": "",
+  "levels": 24.0,
+  "height_m": 76.8,
+  "source": "osm_levels",
+  "bbox": [
+   241.02,
+   448.41,
+   282.19,
+   489.95
+  ]
+ },
+ {
+  "name": "",
+  "levels": 24.0,
+  "height_m": 76.8,
+  "source": "osm_levels",
+  "bbox": [
+   257.77,
+   393.48,
+   287.85,
+   437.34
+  ]
+ },
+ {
+  "name": "",
+  "levels": 2.0,
+  "height_m": 6.4,
+  "source": "osm_levels",
+  "bbox": [
+   113.38,
+   421.15,
+   149.7,
+   463.7
+  ]
+ },
+ {
+  "name": "",
+  "levels": 3.0,
+  "height_m": 9.6,
+  "source": "osm_levels",
+  "bbox": [
+   96.74,
+   389.64,
+   129.84,
+   427.95
+  ]
+ },
+ {
+  "name": "",
+  "levels": 13.0,
+  "height_m": 41.6,
+  "source": "osm_levels",
+  "bbox": [
+   31.43,
+   361.82,
+   51.37,
+   390.0
+  ]
+ },
+ {
+  "name": "",
+  "levels": 13.0,
+  "height_m": 41.6,
+  "source": "osm_levels",
+  "bbox": [
+   56.36,
+   374.0,
+   82.82,
+   393.34
+  ]
+ },
+ {
+  "name": "",
+  "levels": 23.0,
+  "height_m": 73.6,
+  "source": "osm_levels",
+  "bbox": [
+   75.25,
+   337.08,
+   110.49,
+   374.63
+  ]
+ },
+ {
+  "name": "",
+  "levels": 2.0,
+  "height_m": 6.4,
+  "source": "osm_levels",
+  "bbox": [
+   -51.06,
+   282.08,
+   -37.49,
+   299.03
+  ]
+ },
+ {
+  "name": "",
+  "levels": 15.0,
+  "height_m": 48.0,
+  "source": "osm_levels",
+  "bbox": [
+   -102.01,
+   46.59,
+   12.21,
+   141.03
+  ]
+ },
+ {
+  "name": "",
+  "levels": 15.0,
+  "height_m": 48.0,
+  "source": "osm_levels",
+  "bbox": [
+   -180.69,
+   122.4,
+   -82.61,
+   181.01
+  ]
+ },
+ {
+  "name": "",
+  "levels": 15.0,
+  "height_m": 48.0,
+  "source": "osm_levels",
+  "bbox": [
+   -197.96,
+   88.69,
+   -98.83,
+   148.56
+  ]
+ },
+ {
+  "name": "",
+  "levels": 12,
+  "height_m": 38.4,
+  "source": "estimate",
+  "bbox": [
+   -210.86,
+   27.32,
+   -10.56,
+   126.57
+  ]
+ },
+ {
+  "name": "全聯福利中心",
+  "levels": 2.0,
+  "height_m": 6.4,
+  "source": "osm_levels",
+  "bbox": [
+   176.56,
+   630.06,
+   212.17,
+   679.07
+  ]
+ },
+ {
+  "name": "",
+  "levels": 22.0,
+  "height_m": 70.4,
+  "source": "osm_levels",
+  "bbox": [
+   347.41,
+   -334.98,
+   385.58,
+   -295.15
+  ]
+ },
+ {
+  "name": "新莊里集會所",
+  "levels": 1.0,
+  "height_m": 3.5,
+  "source": "osm_levels",
+  "bbox": [
+   62.03,
+   747.27,
+   82.34,
+   764.31
+  ]
+ },
+ {
+  "name": "新竹正德寺",
+  "levels": 1.0,
+  "height_m": 3.5,
+  "source": "osm_levels",
+  "bbox": [
+   95.75,
+   749.86,
+   112.85,
+   759.85
+  ]
+ },
+ {
+  "name": "",
+  "levels": 21.0,
+  "height_m": 67.2,
+  "source": "osm_levels",
+  "bbox": [
+   -9.82,
+   230.66,
+   22.96,
+   259.81
+  ]
+ },
+ {
+  "name": "",
+  "levels": 21.0,
+  "height_m": 67.2,
+  "source": "osm_levels",
+  "bbox": [
+   -25.38,
+   263.21,
+   7.45,
+   292.05
+  ]
+ },
+ {
+  "name": "",
+  "levels": 7,
+  "height_m": 22.4,
+  "source": "estimate",
+  "bbox": [
+   -346.66,
+   40.48,
+   -304.3,
+   85.49
+  ]
+ },
+ {
+  "name": "",
+  "levels": 7,
+  "height_m": 22.4,
+  "source": "estimate",
+  "bbox": [
+   -88.59,
+   -17.29,
+   -57.39,
+   20.71
+  ]
+ },
+ {
+  "name": "",
+  "levels": 7,
+  "height_m": 22.4,
+  "source": "estimate",
+  "bbox": [
+   -99.56,
+   -48.2,
+   -70.06,
+   -13.48
+  ]
+ },
+ {
+  "name": "光復天下",
+  "levels": 7,
+  "height_m": 22.4,
+  "source": "estimate",
+  "bbox": [
+   20.95,
+   -60.27,
+   51.59,
+   -32.96
+  ]
+ },
+ {
+  "name": "",
+  "levels": 7,
+  "height_m": 22.4,
+  "source": "estimate",
+  "bbox": [
+   97.98,
+   -42.95,
+   127.45,
+   -16.68
+  ]
+ },
+ {
+  "name": "",
+  "levels": 18.0,
+  "height_m": 57.6,
+  "source": "osm_levels",
+  "bbox": [
+   242.89,
+   -99.43,
+   263.81,
+   -75.47
+  ]
+ },
+ {
+  "name": "",
+  "levels": 18.0,
+  "height_m": 57.6,
+  "source": "osm_levels",
+  "bbox": [
+   222.0,
+   -101.45,
+   245.13,
+   -71.61
+  ]
+ },
+ {
+  "name": "",
+  "levels": 14.0,
+  "height_m": 44.8,
+  "source": "osm_levels",
+  "bbox": [
+   -54.0,
+   729.27,
+   -31.66,
+   750.21
+  ]
+ },
+ {
+  "name": "",
+  "levels": 14.0,
+  "height_m": 44.8,
+  "source": "osm_levels",
+  "bbox": [
+   -97.32,
+   732.91,
+   -66.97,
+   754.63
+  ]
+ },
+ {
+  "name": "長春福德宮",
+  "levels": 1.0,
+  "height_m": 3.5,
+  "source": "osm_levels",
+  "bbox": [
+   -142.46,
+   611.83,
+   -130.89,
+   626.64
+  ]
+ },
+ {
+  "name": "",
+  "levels": 14.0,
+  "height_m": 44.8,
+  "source": "osm_levels",
+  "bbox": [
+   -168.96,
+   845.91,
+   -137.01,
+   876.82
+  ]
+ },
+ {
+  "name": "",
+  "levels": 14.0,
+  "height_m": 44.8,
+  "source": "osm_levels",
+  "bbox": [
+   -193.42,
+   860.08,
+   -165.01,
+   889.1
+  ]
+ },
+ {
+  "name": "全聯福利中心",
+  "levels": 2.0,
+  "height_m": 6.4,
+  "source": "osm_levels",
+  "bbox": [
+   296.84,
+   -127.85,
+   325.01,
+   -91.68
+  ]
+ },
+ {
+  "name": "",
+  "levels": 14.0,
+  "height_m": 44.8,
+  "source": "osm_levels",
+  "bbox": [
+   -5.07,
+   604.07,
+   18.59,
+   631.74
+  ]
+ },
+ {
+  "name": "",
+  "levels": 13.0,
+  "height_m": 41.6,
+  "source": "osm_levels",
+  "bbox": [
+   -308.24,
+   261.84,
+   -252.45,
+   316.79
+  ]
+ },
+ {
+  "name": "科學名家",
+  "levels": 7.0,
+  "height_m": 22.4,
+  "source": "osm_levels",
+  "bbox": [
+   -190.1,
+   332.68,
+   -137.24,
+   377.27
+  ]
+ },
+ {
+  "name": "",
+  "levels": 7.0,
+  "height_m": 22.4,
+  "source": "osm_levels",
+  "bbox": [
+   -164.89,
+   313.71,
+   -143.81,
+   336.14
+  ]
+ },
+ {
+  "name": "",
+  "levels": 7.0,
+  "height_m": 22.4,
+  "source": "osm_levels",
+  "bbox": [
+   -174.28,
+   295.02,
+   -155.52,
+   311.92
+  ]
+ },
+ {
+  "name": "",
+  "levels": 7.0,
+  "height_m": 22.4,
+  "source": "osm_levels",
+  "bbox": [
+   -234.57,
+   300.49,
+   -174.02,
+   346.41
+  ]
+ },
+ {
+  "name": "",
+  "levels": 7.0,
+  "height_m": 22.4,
+  "source": "osm_levels",
+  "bbox": [
+   -208.64,
+   327.37,
+   -157.76,
+   369.15
+  ]
+ },
+ {
+  "name": "",
+  "levels": 22.0,
+  "height_m": 70.4,
+  "source": "osm_levels",
+  "bbox": [
+   294.01,
+   -300.04,
+   332.42,
+   -260.11
+  ]
+ },
+ {
+  "name": "",
+  "levels": 14.0,
+  "height_m": 44.8,
+  "source": "osm_levels",
+  "bbox": [
+   83.28,
+   105.06,
+   114.38,
+   127.86
+  ]
+ },
+ {
+  "name": "",
+  "levels": 12.0,
+  "height_m": 38.4,
+  "source": "osm_levels",
+  "bbox": [
+   -23.23,
+   628.7,
+   5.99,
+   651.93
+  ]
+ },
+ {
+  "name": "",
+  "levels": 12.0,
+  "height_m": 38.4,
+  "source": "osm_levels",
+  "bbox": [
+   -42.78,
+   609.07,
+   -17.6,
+   638.88
+  ]
+ },
+ {
+  "name": "",
+  "levels": 12.0,
+  "height_m": 38.4,
+  "source": "osm_levels",
+  "bbox": [
+   -32.27,
+   595.35,
+   -4.62,
+   614.34
+  ]
+ },
+ {
+  "name": "",
+  "levels": 13.0,
+  "height_m": 41.6,
+  "source": "osm_levels",
+  "bbox": [
+   -101.07,
+   596.65,
+   -80.41,
+   615.44
+  ]
+ },
+ {
+  "name": "",
+  "levels": 13.0,
+  "height_m": 41.6,
+  "source": "osm_levels",
+  "bbox": [
+   -88.39,
+   594.72,
+   -57.24,
+   628.67
+  ]
+ },
+ {
+  "name": "",
+  "levels": 13.0,
+  "height_m": 41.6,
+  "source": "osm_levels",
+  "bbox": [
+   -119.85,
+   575.66,
+   -88.17,
+   610.28
+  ]
+ },
+ {
+  "name": "",
+  "levels": 3,
+  "height_m": 9.6,
+  "source": "estimate",
+  "bbox": [
+   -314.96,
+   574.95,
+   -292.25,
+   592.47
+  ]
+ },
+ {
+  "name": "",
+  "levels": 7,
+  "height_m": 22.4,
+  "source": "estimate",
+  "bbox": [
+   -328.09,
+   550.66,
+   -303.01,
+   574.72
+  ]
+ },
+ {
+  "name": "",
+  "levels": 7,
+  "height_m": 22.4,
+  "source": "estimate",
+  "bbox": [
+   -345.77,
+   519.59,
+   -316.4,
+   549.91
+  ]
+ },
+ {
+  "name": "",
+  "levels": 7,
+  "height_m": 22.4,
+  "source": "estimate",
+  "bbox": [
+   -377.38,
+   459.13,
+   -347.82,
+   496.79
+  ]
+ },
+ {
+  "name": "",
+  "levels": 18.0,
+  "height_m": 57.6,
+  "source": "osm_levels",
+  "bbox": [
+   300.31,
+   -95.1,
+   332.84,
+   -75.42
+  ]
+ },
+ {
+  "name": "",
+  "levels": 16.0,
+  "height_m": 51.2,
+  "source": "osm_levels",
+  "bbox": [
+   329.71,
+   -99.29,
+   352.2,
+   -71.34
+  ]
+ },
+ {
+  "name": "",
+  "levels": 16.0,
+  "height_m": 51.2,
+  "source": "osm_levels",
+  "bbox": [
+   328.38,
+   -75.16,
+   355.96,
+   -54.21
+  ]
+ },
+ {
+  "name": "",
+  "levels": 16.0,
+  "height_m": 51.2,
+  "source": "osm_levels",
+  "bbox": [
+   282.97,
+   -87.54,
+   317.3,
+   -44.71
+  ]
+ },
+ {
+  "name": "",
+  "levels": 10.0,
+  "height_m": 32.0,
+  "source": "osm_levels",
+  "bbox": [
+   150.22,
+   14.99,
+   169.28,
+   42.13
+  ]
+ },
+ {
+  "name": "",
+  "levels": 8.0,
+  "height_m": 25.6,
+  "source": "osm_levels",
+  "bbox": [
+   119.97,
+   32.34,
+   140.67,
+   59.83
+  ]
+ },
+ {
+  "name": "",
+  "levels": 8.0,
+  "height_m": 25.6,
+  "source": "osm_levels",
+  "bbox": [
+   137.88,
+   37.51,
+   164.07,
+   60.02
+  ]
+ },
+ {
+  "name": "",
+  "levels": 9.0,
+  "height_m": 28.8,
+  "source": "osm_levels",
+  "bbox": [
+   181.89,
+   -13.46,
+   225.56,
+   11.12
+  ]
+ },
+ {
+  "name": "",
+  "levels": 3,
+  "height_m": 9.6,
+  "source": "estimate",
+  "bbox": [
+   -381.63,
+   58.49,
+   -364.3,
+   82.91
+  ]
+ },
+ {
+  "name": "",
+  "levels": 5.0,
+  "height_m": 16.0,
+  "source": "osm_levels",
+  "bbox": [
+   62.07,
+   0.52,
+   84.64,
+   35.87
+  ]
+ },
+ {
+  "name": "",
+  "levels": 7.0,
+  "height_m": 22.4,
+  "source": "osm_levels",
+  "bbox": [
+   85.69,
+   12.71,
+   104.05,
+   29.82
+  ]
+ },
+ {
+  "name": "",
+  "levels": 7.0,
+  "height_m": 22.4,
+  "source": "osm_levels",
+  "bbox": [
+   103.66,
+   -2.59,
+   135.97,
+   20.72
+  ]
+ },
+ {
+  "name": "",
+  "levels": 7,
+  "height_m": 22.4,
+  "source": "estimate",
+  "bbox": [
+   85.31,
+   -192.32,
+   141.13,
+   -169.63
+  ]
+ },
+ {
+  "name": "",
+  "levels": 7,
+  "height_m": 22.4,
+  "source": "estimate",
+  "bbox": [
+   36.93,
+   -178.62,
+   75.66,
+   -156.56
+  ]
+ },
+ {
+  "name": "",
+  "levels": 7,
+  "height_m": 22.4,
+  "source": "estimate",
+  "bbox": [
+   -25.66,
+   -238.94,
+   8.58,
+   -205.73
+  ]
+ },
+ {
+  "name": "",
+  "levels": 7,
+  "height_m": 22.4,
+  "source": "estimate",
+  "bbox": [
+   10.51,
+   -259.59,
+   44.88,
+   -225.95
+  ]
+ },
+ {
+  "name": "",
+  "levels": 7,
+  "height_m": 22.4,
+  "source": "estimate",
+  "bbox": [
+   51.92,
+   -285.44,
+   89.34,
+   -248.17
+  ]
+ },
+ {
+  "name": "",
+  "levels": 7,
+  "height_m": 22.4,
+  "source": "estimate",
+  "bbox": [
+   82.18,
+   -299.31,
+   113.58,
+   -265.08
+  ]
+ },
+ {
+  "name": "",
+  "levels": 7,
+  "height_m": 22.4,
+  "source": "estimate",
+  "bbox": [
+   115.11,
+   -327.88,
+   155.58,
+   -297.78
+  ]
+ },
+ {
+  "name": "",
+  "levels": 2.0,
+  "height_m": 6.4,
+  "source": "osm_levels",
+  "bbox": [
+   -237.1,
+   863.89,
+   -220.83,
+   885.8
+  ]
+ },
+ {
+  "name": "寶雅",
+  "levels": 3.0,
+  "height_m": 9.6,
+  "source": "osm_levels",
+  "bbox": [
+   75.99,
+   132.06,
+   122.63,
+   167.44
+  ]
+ },
+ {
+  "name": "",
+  "levels": 3,
+  "height_m": 9.6,
+  "source": "estimate",
+  "bbox": [
+   -11.31,
+   464.56,
+   -5.17,
+   470.69
+  ]
+ },
+ {
+  "name": "新竹第三信用合作社",
+  "levels": 3,
+  "height_m": 9.6,
+  "source": "estimate",
+  "bbox": [
+   -263.9,
+   75.29,
+   -246.4,
+   101.99
+  ]
+ },
+ {
+  "name": "",
+  "levels": 6.0,
+  "height_m": 19.2,
+  "source": "osm_levels",
+  "bbox": [
+   -312.3,
+   148.5,
+   -286.15,
+   181.6
+  ]
+ },
+ {
+  "name": "",
+  "levels": 5.0,
+  "height_m": 16.0,
+  "source": "osm_levels",
+  "bbox": [
+   -248.49,
+   241.61,
+   -184.0,
+   286.18
+  ]
+ },
+ {
+  "name": "",
+  "levels": 5.0,
+  "height_m": 16.0,
+  "source": "osm_levels",
+  "bbox": [
+   -256.2,
+   224.53,
+   -191.98,
+   269.78
+  ]
+ },
+ {
+  "name": "",
+  "levels": 3,
+  "height_m": 9.6,
+  "source": "estimate",
+  "bbox": [
+   337.02,
+   -261.33,
+   357.3,
+   -235.19
+  ]
+ },
+ {
+  "name": "",
+  "levels": 12,
+  "height_m": 38.4,
+  "source": "estimate",
+  "bbox": [
+   -372.72,
+   541.12,
+   -256.54,
+   722.86
+  ]
+ },
+ {
+  "name": "",
+  "levels": 12,
+  "height_m": 38.4,
+  "source": "estimate",
+  "bbox": [
+   -398.28,
+   692.48,
+   -333.34,
+   733.42
+  ]
+ },
+ {
+  "name": "警衛室",
+  "levels": 1.0,
+  "height_m": 3.5,
+  "source": "osm_levels",
+  "bbox": [
+   629.43,
+   -307.94,
+   641.05,
+   -299.16
+  ]
+ },
+ {
+  "name": "關愛樓",
+  "levels": 5.0,
+  "height_m": 16.0,
+  "source": "osm_levels",
+  "bbox": [
+   316.65,
+   35.3,
+   430.2,
+   54.59
+  ]
+ },
+ {
+  "name": "關馨樓",
+  "levels": 3.0,
+  "height_m": 9.6,
+  "source": "osm_levels",
+  "bbox": [
+   427.73,
+   38.46,
+   458.07,
+   80.72
+  ]
+ },
+ {
+  "name": "東棟",
+  "levels": 2.0,
+  "height_m": 6.4,
+  "source": "osm_levels",
+  "bbox": [
+   415.08,
+   84.16,
+   438.13,
+   144.14
+  ]
+ },
+ {
+  "name": "關懷樓",
+  "levels": 4.0,
+  "height_m": 12.8,
+  "source": "osm_levels",
+  "bbox": [
+   308.5,
+   111.06,
+   362.59,
+   152.45
+  ]
+ },
+ {
+  "name": "關東樓",
+  "levels": 4.0,
+  "height_m": 12.8,
+  "source": "osm_levels",
+  "bbox": [
+   361.54,
+   124.24,
+   416.35,
+   155.64
+  ]
+ },
+ {
+  "name": "A棟",
+  "levels": 7,
+  "height_m": 22.4,
+  "source": "estimate",
+  "bbox": [
+   158.3,
+   -163.35,
+   218.55,
+   -133.67
+  ]
+ },
+ {
+  "name": "C棟",
+  "levels": 7,
+  "height_m": 22.4,
+  "source": "estimate",
+  "bbox": [
+   147.63,
+   -180.33,
+   169.85,
+   -143.25
+  ]
+ },
+ {
+  "name": "B棟",
+  "levels": 7,
+  "height_m": 22.4,
+  "source": "estimate",
+  "bbox": [
+   189.27,
+   -201.93,
+   215.16,
+   -158.69
+  ]
+ },
+ {
+  "name": "D棟",
+  "levels": 12,
+  "height_m": 38.4,
+  "source": "estimate",
+  "bbox": [
+   138.99,
+   -217.5,
+   196.53,
+   -176.59
+  ]
+ },
+ {
+  "name": "實習工廠",
+  "levels": 3,
+  "height_m": 9.6,
+  "source": "estimate",
+  "bbox": [
+   136.21,
+   -228.38,
+   148.25,
+   -206.39
+  ]
+ },
+ {
+  "name": "福德祠",
+  "levels": 3,
+  "height_m": 9.6,
+  "source": "estimate",
+  "bbox": [
+   -33.84,
+   583.12,
+   -27.48,
+   589.9
+  ]
+ },
+ {
+  "name": "新莊車站",
+  "levels": 2.0,
+  "height_m": 6.4,
+  "source": "osm_levels",
+  "bbox": [
+   410.48,
+   514.16,
+   437.9,
+   551.13
+  ]
+ },
+ {
+  "name": "",
+  "levels": 7,
+  "height_m": 22.4,
+  "source": "estimate",
+  "bbox": [
+   354.74,
+   498.47,
+   394.86,
+   534.46
+  ]
+ },
+ {
+  "name": "",
+  "levels": 1.0,
+  "height_m": 3.5,
+  "source": "osm_levels",
+  "bbox": [
+   364.57,
+   116.42,
+   369.79,
+   132.21
+  ]
+ },
+ {
+  "name": "",
+  "levels": 3,
+  "height_m": 9.6,
+  "source": "estimate",
+  "bbox": [
+   313.58,
+   70.03,
+   316.67,
+   73.15
+  ]
+ },
+ {
+  "name": "司令台",
+  "levels": 3,
+  "height_m": 9.6,
+  "source": "estimate",
+  "bbox": [
+   126.76,
+   -251.32,
+   138.61,
+   -238.22
+  ]
+ },
+ {
+  "name": "讀書亭",
+  "levels": 3,
+  "height_m": 9.6,
+  "source": "estimate",
+  "bbox": [
+   167.03,
+   -164.02,
+   171.24,
+   -158.9
+  ]
+ },
+ {
+  "name": "活動中心",
+  "levels": 12,
+  "height_m": 38.4,
+  "source": "estimate",
+  "bbox": [
+   -368.59,
+   713.56,
+   -323.38,
+   791.99
+  ]
+ }
+]

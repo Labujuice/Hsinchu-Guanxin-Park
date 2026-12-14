@@ -3,24 +3,15 @@ FROM osrf/ros:jazzy-desktop
 ENV DEBIAN_FRONTEND=noninteractive
 ENV ROS_DISTRO=jazzy
 
-# 安裝 Gazebo Harmonic 與 ros_gz 整合套件、GUI/X11 依賴與 OpenCV
+# 安裝 Gazebo Harmonic、ros_gz 與 GUI/X11 渲染依賴
 RUN apt-get update && apt-get install -y \
     ros-jazzy-ros-gz \
     ros-jazzy-ros-gz-sim \
-    ros-jazzy-ros-gz-bridge \
-    ros-jazzy-ros-gz-interfaces \
-    ros-jazzy-teleop-twist-keyboard \
-    ros-jazzy-cv-bridge \
-    ros-jazzy-image-transport \
-    python3-pip \
     python3-colcon-common-extensions \
-    python3-opencv \
     libgl1-mesa-dri \
     libglx-mesa0 \
     libgl1 \
     libegl1 \
-    xterm \
-    evtest \
     x11-utils \
     && rm -rf /var/lib/apt/lists/*
 
@@ -35,7 +26,7 @@ ENV GZ_FILE_PATH=/ros2_ws/src/guanxin_sim/models:/ros2_ws/install/guanxin_sim/sh
 WORKDIR /ros2_ws
 COPY src /ros2_ws/src
 
-# 構建 ROS 2 工作區
+# 建置 ROS 2 工作區
 RUN . /opt/ros/jazzy/setup.sh && \
     colcon build --symlink-install
 
