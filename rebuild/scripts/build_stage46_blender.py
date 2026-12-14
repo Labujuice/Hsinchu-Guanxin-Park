@@ -64,7 +64,7 @@ def ribbon(pts,half,z):
         L=math.hypot(dx,dy) or 1; nx,ny=-dy/L,dx/L
         verts += [(x+nx*half,y+ny*half,z),(x-nx*half,y-ny*half,z)]
         if i>0:
-            a=2*(i-1); faces.append((a,a+1,a+3,a+2))
+            a=2*(i-1); faces.append((a,a+2,a+3,a+1))
     return verts,faces
 
 def merge(items):
@@ -673,7 +673,7 @@ def along(pts,step,offset=0):
 
 # Guanxin Rd median: grass strip between the two one-way carriageways
 gx=[r for r in d['roads'] if r['name']=='關新路' and len(r['pts'])>10]
-median=[];median_curb=[];median_trees_t=[];median_trees_c=[]
+median=[];median_base=[];median_curb=[];median_trees_t=[];median_trees_c=[]
 if gx:
     main=max(gx,key=lambda r:len(r['pts']))
     # offset toward the other carriageway (west side): try both, pick side with road nearby
@@ -683,11 +683,12 @@ if gx:
         if on_road(test[len(test)//2][0],test[len(test)//2][1],-2): side=cand; break
     mpts=offset_pts(main['pts'],side)
     median.append(ribbon(mpts,1.45,0.30))
+    median_base.append(ribbon(mpts,3.6,0.20))
     for x,y,yaw in along(mpts,14):
         median_curb.append(box(x,y,0.22,2.6,3.1,0.28,yaw))
     for x,y,yaw in along(mpts,21):
         median_trees_t.append(cyl(x,y,1.2,0.14,2.4,6)); median_trees_c.append(cone(x,y,2.2,1.5,2.8,7))
-emit('guanxin_median',median,'median_grass'); emit('guanxin_median_curb',median_curb,'concrete')
+emit('guanxin_median_base',median_base,'concrete'); emit('guanxin_median',median,'median_grass'); emit('guanxin_median_curb',median_curb,'concrete')
 emit('median_tree_trunks',median_trees_t,'trunk'); emit('median_tree_canopies',median_trees_c,'canopy')
 
 # Curb red lines near intersections, yellow lines along park-side roads
