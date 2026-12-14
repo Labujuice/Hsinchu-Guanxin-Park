@@ -98,6 +98,8 @@ items=[]
 for it in d['parks']:
     pts=it['pts']
     if pts[0]==pts[-1]: pts=pts[:-1]
+    _sa=sum(pts[i][0]*pts[(i+1)%len(pts)][1]-pts[(i+1)%len(pts)][0]*pts[i][1] for i in range(len(pts)))
+    if _sa<0: pts=pts[::-1]  # normalize CCW so walls face outward, roof faces up in gz
     if len(pts)>=3: items.append(([(x,y,0.05) for x,y in pts],[tuple(range(len(pts)))]))
 v,f=merge(items); mesh_obj('parks',v,f,M['park'])
 # buildings extruded: walls + roof, height from levels or estimate
@@ -107,6 +109,8 @@ walls=[];roofs=[];towers=[];manifest=[]
 for it in d['buildings']:
     pts=it['pts']
     if pts[0]==pts[-1]: pts=pts[:-1]
+    _sa=sum(pts[i][0]*pts[(i+1)%len(pts)][1]-pts[(i+1)%len(pts)][0]*pts[i][1] for i in range(len(pts)))
+    if _sa<0: pts=pts[::-1]  # normalize CCW so walls face outward, roof faces up in gz
     if len(pts)<3: continue
     if it['levels']:
         try: lv=float(it['levels']); src='osm_levels'
@@ -120,7 +124,10 @@ for it in d['buildings']:
     verts=[(x,y,0) for x,y in pts]+[(x,y,h) for x,y in pts]
     wfaces=[(i,(i+1)%n,(i+1)%n+n,i+n) for i in range(n)]
     (towers if lv>=12 else walls).append((verts,wfaces))
-    roofs.append(([(x,y,h) for x,y in pts],[tuple(range(n))]))
+    from mathutils.geometry import tessellate_polygon as _tess
+    from mathutils import Vector as _V
+    _tris=_tess([[_V((x,y,0)) for x,y in pts]])
+    roofs.append(([(x,y,h) for x,y in pts],[tuple(t) for t in _tris]))
 for nm,items,mk in [('building_walls',walls,'building'),('tower_walls',towers,'tower'),('roofs',roofs,'roof')]:
     v,f=merge(items); ob=mesh_obj(nm,v,f,M[mk])
     if 'walls' in nm:
@@ -496,7 +503,8 @@ for road,shops in by_road.items():
         for shift in range(0,30,3):
             for sd in (side,-side):
                 sx,sy=x+ax*shift+nx*sd*(width/2+3.5),y+ay*shift+ny*sd*(width/2+3.5)
-                if clear_spot(sx,sy):
+                near_bld=any(min(_seg_dist(sx,sy,b['pts'][i][0],b['pts'][i][1],b['pts'][(i+1)%len(b['pts'])][0],b['pts'][(i+1)%len(b['pts'])][1]) for i in range(len(b['pts'])))<14 for b in d['buildings'])
+                if clear_spot(sx,sy) and near_bld:
                     yaw=math.atan2(ay,ax)
                     col=BRAND.get(s['name'],(0.16,0.16,0.18))
                     text_sign(f"extra_sign_{extra_count}",s['name'][:8],sx,sy,4.4,1.25,yaw if sd>0 else yaw+math.radians(180),col)
