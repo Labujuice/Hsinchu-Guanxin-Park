@@ -64,7 +64,7 @@ def ribbon(pts,half,z):
         L=math.hypot(dx,dy) or 1; nx,ny=-dy/L,dx/L
         verts += [(x+nx*half,y+ny*half,z),(x-nx*half,y-ny*half,z)]
         if i>0:
-            a=2*(i-1); faces.append((a,a+2,a+3,a+1))
+            a=2*(i-1); faces.append((a,a+1,a+3,a+2))
     return verts,faces
 
 def merge(items):
@@ -848,20 +848,23 @@ if sb:
 print('STREET DETAIL DONE')
 
 
-# Road hole fill: asphalt discs at every polyline vertex + intersection, sidewalk discs wider
-fill=[];sw_fill=[]
+# Road hole fill: only sharp-bend vertices get a flat fan disc (full discs looked like black blobs in gz)
+fill=[]
 for r in d['roads']:
     z=0.145+r['width']*0.002
-    for x,y in r['pts']:
-        fill.append(cyl(x,y,z,r['width']/2+0.2,0.03,10))
-    if r['width']<9:
-        for x,y,yaw in along(r['pts'],4.0):
-            fill.append(cyl(x,y,z,r['width']/2,0.03,8))
-        if r['width']>=8: sw_fill.append(cyl(x,y,0.105,r['width']/2+2.5,0.03,10))
-for ix,iy,rids,maxw,sig in INTER:
-    fill.append(cyl(ix,iy,0.145+maxw*0.002,maxw/2+0.5,0.03,18))
-    sw_fill.append(cyl(ix,iy,0.105,maxw/2+2.8,0.03,18))
-emit('road_hole_fill',fill,'asphalt'); emit('sidewalk_hole_fill',sw_fill,'sidewalk')
+    pts=r['pts']
+    for i in range(1,len(pts)-1):
+        ax,ay=pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]
+        bx,by=pts[i+1][0]-pts[i][0],pts[i+1][1]-pts[i][1]
+        la,lb=math.hypot(ax,ay),math.hypot(bx,by)
+        if la<1e-6 or lb<1e-6: continue
+        cosang=(ax*bx+ay*by)/(la*lb)
+        if cosang<0.86:  # bend > ~30 degrees
+            cx,cy=pts[i]; rad=r['width']/2; n=12
+            verts=[(cx,cy,z)]+[(cx+rad*math.cos(2*math.pi*k/n),cy+rad*math.sin(2*math.pi*k/n),z) for k in range(n)]
+            faces=[(0,1+(k+1)%n,1+k) for k in range(n)]
+            fill.append((verts,faces))
+emit('road_hole_fill',fill,'asphalt')
 print('HOLE FILL discs',len(fill))
 
 # stats
