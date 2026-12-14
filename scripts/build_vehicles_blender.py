@@ -147,6 +147,51 @@ def interior(L,W,H):
     return dark,seat,mirror
 
 
+
+def beam(p1,p2,t):
+    import mathutils
+    a=mathutils.Vector(p1); b=mathutils.Vector(p2); d=(b-a); ln=d.length; d.normalize()
+    up=mathutils.Vector((0,0,1)) if abs(d.z)<0.9 else mathutils.Vector((0,1,0))
+    u=d.cross(up); u.normalize(); v=d.cross(u); v.normalize()
+    verts=[]
+    for p in (a,b):
+        for su,sv in ((-1,-1),(1,-1),(1,1),(-1,1)):
+            q=p+u*(su*t/2)+v*(sv*t/2); verts.append(tuple(q))
+    faces=[(3,2,1,0),(5,6,7,4),(1,5,4,0),(2,6,5,1),(3,7,6,2),(0,4,7,3)]
+    return verts,faces
+
+def quad(p1,p2,p3,p4):
+    return [p1,p2,p3,p4],[(0,1,2,3)]
+
+def greenhouse(spec,paint,glass,dark):
+    L,W,H=spec['L'],spec['W'],spec['H']
+    belt=H*0.60; roof=H*0.98; yw=W*0.405; yr=W*0.33
+    ax,bx,cx=L*0.20,-L*0.10,-L*0.38
+    axr,cxr=L*0.03,-L*0.27
+    pillars=[];panels=[]
+    for sgn in (-1,1):
+        yb,yrt=sgn*yw,sgn*yr
+        pillars.append(beam((ax,yb,belt),(axr,yrt,roof),0.09))   # A
+        pillars.append(beam((bx,yb,belt),(bx,yrt,roof),0.07))    # B
+        pillars.append(beam((cx,yb,belt),(cxr,yrt,roof),0.11))   # C
+        pillars.append(beam((axr,yrt,roof),(cxr,yrt,roof),0.08)) # roof rail
+        pillars.append(beam((ax,yb,belt),(cx,yb,belt),0.07))     # belt rail
+        # side glass: front + rear, inset slightly
+        yi=sgn*(yw-0.015); yri=sgn*(yr-0.01)
+        panels.append(quad((ax-0.04,yi,belt+0.03),(bx+0.04,yi,belt+0.03),(bx+0.04,yri,roof-0.03),(axr-0.02,yri,roof-0.03)))
+        panels.append(quad((bx-0.04,yi,belt+0.03),(cx+0.05,yi,belt+0.03),(cxr+0.03,yri,roof-0.03),(bx-0.04,yri,roof-0.03)))
+    pillars.append(beam((axr,-yr,roof),(axr,yr,roof),0.09))
+    pillars.append(beam((cxr,-yr,roof),(cxr,yr,roof),0.09))
+    pillars.append(beam((ax,-yw,belt),(ax,yw,belt),0.08))
+    emit('greenhouse_frame',pillars,paint)
+    black=[beam((bx,sgn*(yw+0.005),belt),(bx,sgn*(yr+0.005),roof),0.075) for sgn in (-1,1)]
+    emit('b_pillars_black',black,dark)
+    # roof panel + windshield + rear glass
+    emit('roof_panel',[box((axr+cxr)/2,0,roof+0.015,abs(axr-cxr)+0.06,yr*2,0.045)],paint)
+    panels.append(quad((ax,-yw,belt),(ax,yw,belt),(axr,yr,roof),(axr,-yr,roof)))
+    panels.append(quad((cx,yw,belt),(cx,-yw,belt),(cxr,-yr,roof),(cxr,yr,roof)))
+    emit('glass_panels',panels,glass)
+
 def detail_car(name,spec,paint,glass,dark,lightm,tailm):
     L,W,H=spec['L'],spec['W'],spec['H']; style=spec['style']
     chrome=mat('chrome',(0.85,0.87,0.90),0.15,0.9)
@@ -229,7 +274,7 @@ def build_car(name,spec):
     tailm=mat('taillight',(0.70,0.05,0.05),0.3)
     L,W,H=spec['L'],spec['W'],spec['H']
     v,f=loft(densify(body_sections(L,W,H,spec['style']))); mesh_obj('body',v,f,paint,smooth_upto=len(f)-2)
-    v,f=loft(densify(cabin_sections(L,W,H,spec['style']))); mesh_obj('cabin_glass',v,f,glass,smooth_upto=len(f)-2)
+    greenhouse(spec,paint,glass,dark)
     d,s,m=interior(L,W,H)
     emit('interior',d,dark); emit('seats',s,seatm); emit('mirrors',m,mirrorm)
     # lights, grille/bumper details, spoiler for GR
