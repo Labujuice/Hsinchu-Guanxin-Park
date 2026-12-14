@@ -109,6 +109,48 @@ def interior(L,W,H):
     mirror.append(box(L*0.12,0,H*0.94,0.04,0.30,0.10))
     return dark,seat,mirror
 
+
+def detail_car(name,spec,paint,glass,dark,lightm,tailm):
+    L,W,H=spec['L'],spec['W'],spec['H']; style=spec['style']
+    chrome=mat('chrome',(0.85,0.87,0.90),0.15,0.9)
+    # wheel arch dark discs + arch trim
+    arches=[]
+    for fx in (spec['wheelbase']/2,-spec['wheelbase']/2):
+        for fy in (-W/2-0.005,W/2+0.005):
+            n=20; r=spec['wheel_r']+0.09
+            verts=[(fx+r*math.cos(math.pi*i/n),fy,spec['wheel_r']+r*math.sin(math.pi*i/n)) for i in range(n+1)]
+            verts.append((fx,fy,spec['wheel_r']))
+            faces=[(n,i,i+1) for i in range(n)] if fy>0 else [(n,i+1,i) for i in range(n)]
+            arches.append((verts,faces))
+    emit('wheel_arches',arches,dark)
+    # rocker panel + beltline trim + door handles
+    trim=[]
+    for fy in (-W/2-0.01,W/2+0.01):
+        trim.append(box(0,fy,0.24,L*0.62,0.03,0.14))
+        trim.append(box(-L*0.02,fy,H*0.60,L*0.58,0.02,0.035))
+        for hx in (L*0.10,-L*0.22):
+            trim.append(box(hx,fy,H*0.55,0.16,0.03,0.035))
+    emit('trim',trim,chrome if style!='hatch' else dark)
+    # bumpers / lower intake
+    emit('front_bumper',[box(L*0.49,0,H*0.22,0.10,W*0.80,H*0.20)],dark)
+    emit('rear_bumper',[box(-L*0.49,0,H*0.24,0.10,W*0.82,H*0.22)],dark)
+    if style=='suv':  # Juniper full-width light bars front+rear
+        emit('lightbar_f',[box(L*0.505,0,H*0.52,0.04,W*0.78,0.07)],lightm)
+        emit('lightbar_r',[box(-L*0.505,0,H*0.58,0.04,W*0.80,0.07)],tailm)
+        emit('flush_handles',[box(L*0.08,-W/2-0.01,H*0.56,0.18,0.02,0.03),box(L*0.08,W/2+0.01,H*0.56,0.18,0.02,0.03)],chrome)
+    if style=='sedan':  # Corolla chrome grille bar + swept lamps
+        emit('grille_chrome',[box(L*0.505,0,H*0.44,0.04,W*0.58,0.06)],chrome)
+        emit('foglamps',[box(L*0.50,-W*0.34,H*0.24,0.05,0.22,0.10),box(L*0.50,W*0.34,H*0.24,0.05,0.22,0.10)],lightm)
+    if style=='hatch':  # GR wide rear fenders + triple exhaust look + roof carbon
+        fenders=[]
+        for fy in (-W/2-0.03,W/2+0.03):
+            fenders.append(box(-spec['wheelbase']/2,fy,spec['wheel_r']+0.18,1.05,0.10,0.55))
+            fenders.append(box(spec['wheelbase']/2,fy,spec['wheel_r']+0.15,0.95,0.08,0.48))
+        emit('wide_fenders',fenders,paint)
+        emit('carbon_roof',[box(-L*0.08,0,H*0.985,L*0.36,W*0.48,0.03)],dark)
+        emit('exhausts',[box(-L*0.51,-0.28,0.22,0.08,0.14,0.14),box(-L*0.51,0.28,0.22,0.08,0.14,0.14)],chrome)
+        emit('gr_badge',[box(L*0.51,W*0.18,H*0.42,0.03,0.16,0.08)],tailm)
+
 VEHICLES={
  'model_y_juniper':dict(L=4.79,W=1.92,H=1.62,wheelbase=2.89,track=1.636,wheel_r=0.36,wheel_w=0.255,
    style='suv',color=(0.75,0.76,0.78),max_speed=55.8,accel=5.8,max_steer=0.445),
@@ -142,6 +184,7 @@ def build_car(name,spec):
         emit('grille',[box(L*0.50,0,H*0.30,0.05,W*0.62,0.34)],dark)
     if spec['style']=='sedan':
         emit('grille',[box(L*0.50,0,H*0.36,0.05,W*0.55,0.18)],dark)
+    detail_car(name,spec,paint,glass,dark,lightm,tailm)
     out=os.path.join(ROOT,'models',name,'meshes'); os.makedirs(out,exist_ok=True)
     bpy.ops.export_scene.gltf(filepath=os.path.join(out,'body.glb'),export_format='GLB',export_yup=True,export_apply=True)
     # wheel
@@ -179,6 +222,10 @@ def build_tank():
         for i in range(6):
             wheels.append(box(-2.2+i*0.88,sy,0.42,0.62,0.06,0.62))
     emit('road_wheels',wheels,olive)
+    det=[box(1.9,-0.55,1.58,0.7,0.6,0.06),box(1.9,0.55,1.58,0.7,0.6,0.06),
+         box(2.62,0.55,1.05,0.18,0.34,0.34),box(-2.85,0,1.0,0.12,1.6,0.5)]
+    emit('hull_details',det,olive)
+    emit('headlight_guards',[box(2.45,-0.95,1.35,0.25,0.2,0.2),box(2.45,0.95,1.35,0.25,0.2,0.2)],dark)
     out=os.path.join(ROOT,'models',name,'meshes'); os.makedirs(out,exist_ok=True)
     bpy.ops.export_scene.gltf(filepath=os.path.join(out,'body.glb'),export_format='GLB',export_yup=True,export_apply=True)
     # turret (separate link, origin at turret ring center z=1.55)
@@ -187,7 +234,9 @@ def build_tank():
          (0.2,[(-0.85,0.0),(-1.0,0.4),(-0.75,0.85),(0.75,0.85),(1.0,0.4),(0.85,0.0)]),
          (-1.15,[(-0.7,0.0),(-0.9,0.35),(-0.65,0.7),(0.65,0.7),(0.9,0.35),(0.7,0.0)])]
     v,f=loft(tur); mesh_obj('turret',v,f,olive)
-    barrel=[box(2.6,0,0.45,3.4,0.16,0.16),box(1.15,0,0.45,0.5,0.42,0.42)]
+    barrel=[box(2.6,0,0.45,3.4,0.16,0.16),box(1.15,0,0.45,0.5,0.42,0.42),
+            box(-0.3,-0.35,0.92,0.55,0.55,0.14),box(0.35,0.45,0.95,0.4,0.4,0.18),
+            box(0.9,0.35,0.85,0.7,0.12,0.12)]
     emit('cannon',barrel,olive)
     bpy.ops.export_scene.gltf(filepath=os.path.join(out,'turret.glb'),export_format='GLB',export_yup=True,export_apply=True)
     print('BUILT',name)
