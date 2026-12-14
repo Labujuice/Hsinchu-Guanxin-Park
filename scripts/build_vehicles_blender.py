@@ -169,21 +169,16 @@ def detail_car(name,spec,paint,glass,dark,lightm,tailm):
         for hx in (L*0.10,-L*0.22):
             trim.append(box(hx,fy,H*0.55,0.16,0.03,0.035))
     emit('trim',trim,chrome if style!='hatch' else dark)
-    shut=[]; pillars=[]
+    shut=[]
     for fy in (-W/2-0.002,W/2+0.002):
         for dx in (L*0.13,-L*0.16):
             shut.append(box(dx,fy,H*0.40,0.018,0.012,H*0.36))
     emit('door_shutlines',shut,dark)
-    for sgn in (-1,1):
-        for px,pitch in ((L*0.115,0.55),(-L*0.10,0.0),(-L*0.30,-0.50)):  # A/B/C pillars
-            for t,yf in ((0.12,0.406),(0.38,0.398),(0.64,0.372),(0.86,0.318)):
-                pillars.append(box(px+pitch*(t-0.5)*H*0.42,sgn*W*yf,H*(0.58+0.42*t),
-                                   0.075,0.028,H*0.115,pitch=pitch))
-    emit('pillars',pillars,paint if style!='hatch' else dark)
     # bumpers / lower intake
     emit('front_bumper',[box(L*0.49,0,H*0.22,0.10,W*0.80,H*0.20)],dark)
     emit('rear_bumper',[box(-L*0.49,0,H*0.24,0.10,W*0.82,H*0.22)],dark)
     if style=='suv':  # Juniper full-width light bars front+rear
+        emit('nose_panel',[box(L*0.500,0,H*0.40,0.05,W*0.66,H*0.24)],paint)
         emit('lightbar_f',[box(L*0.505,0,H*0.52,0.04,W*0.78,0.07)],lightm)
         emit('lightbar_r',[box(-L*0.505,0,H*0.58,0.04,W*0.80,0.07)],tailm)
         emit('flush_handles',[box(L*0.08,-W/2-0.01,H*0.56,0.18,0.02,0.03),box(L*0.08,W/2+0.01,H*0.56,0.18,0.02,0.03)],chrome)
@@ -253,7 +248,7 @@ def build_car(name,spec):
     for sy in (-w*0.42,w*0.42):
         for i in range(5):
             a=2*math.pi*i/5
-            spokes.append(box(rr*0.5*math.cos(a),sy,rr*0.5*math.sin(a),rr*0.95,0.035,0.10,-a))
+            spokes.append(box(rr*0.5*math.cos(a),sy,rr*0.5*math.sin(a),rr*0.95,0.035,0.10,pitch=-a))
         spokes.append(box(0,sy,0,0.16,0.04,0.16))                             # hub
     emit('rim',spokes,rim)
     bpy.ops.export_scene.gltf(filepath=os.path.join(out,'wheel.glb'),export_format='GLB',export_yup=True,export_apply=True)
