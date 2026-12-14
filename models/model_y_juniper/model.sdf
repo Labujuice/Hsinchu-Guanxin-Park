@@ -51,34 +51,43 @@
         <surface><friction><ode><mu>1.2</mu><mu2>1.2</mu2></ode></friction></surface></collision>
     </link>    <joint name="steer_left_joint" type="revolute">
       <parent>chassis</parent><child>steer_left</child><axis><xyz>0 0 1</xyz>
-      <limit><lower>-0.445</lower><upper>0.445</upper></limit></axis></joint>
+      <limit><lower>-0.445</lower><upper>0.445</upper><effort>100000</effort><velocity>2</velocity></limit></axis></joint>
     <joint name="wheel_front_left_joint" type="revolute">
       <parent>steer_left</parent><child>wheel_front_left</child><axis><xyz>0 1 0</xyz></axis></joint>
     <joint name="wheel_rear_left_joint" type="revolute">
       <parent>chassis</parent><child>wheel_rear_left</child><axis><xyz>0 1 0</xyz></axis></joint>
     <joint name="steer_right_joint" type="revolute">
       <parent>chassis</parent><child>steer_right</child><axis><xyz>0 0 1</xyz>
-      <limit><lower>-0.445</lower><upper>0.445</upper></limit></axis></joint>
+      <limit><lower>-0.445</lower><upper>0.445</upper><effort>100000</effort><velocity>2</velocity></limit></axis></joint>
     <joint name="wheel_front_right_joint" type="revolute">
       <parent>steer_right</parent><child>wheel_front_right</child><axis><xyz>0 1 0</xyz></axis></joint>
     <joint name="wheel_rear_right_joint" type="revolute">
       <parent>chassis</parent><child>wheel_rear_right</child><axis><xyz>0 1 0</xyz></axis></joint>
 
     <plugin filename="gz-sim-ackermann-steering-system" name="gz::sim::systems::AckermannSteering">
-      <left_joint>steer_left_joint</left_joint>
-      <right_joint>steer_right_joint</right_joint>
-      <left_wheel_joint>wheel_rear_left_joint</left_wheel_joint>
-      <right_wheel_joint>wheel_rear_right_joint</right_wheel_joint>
-      <kingpin_width>1.636</kingpin_width>
+      <left_joint>wheel_front_left_joint</left_joint>
+      <left_joint>wheel_rear_left_joint</left_joint>
+      <right_joint>wheel_front_right_joint</right_joint>
+      <right_joint>wheel_rear_right_joint</right_joint>
+      <left_steering_joint>steer_left_joint</left_steering_joint>
+      <right_steering_joint>steer_right_joint</right_steering_joint>
       <wheel_base>2.890</wheel_base>
       <wheel_separation>1.636</wheel_separation>
-      <wheel_radius>0.36</wheel_radius>
-      <max_steer_angle>0.445</max_steer_angle>
+      <steering_limit>0.445</steering_limit>
+      <steer_p_gain>20</steer_p_gain>
       <min_velocity>-19.5</min_velocity>
       <max_velocity>55.8</max_velocity>
       <min_acceleration>-9.3</min_acceleration>
       <max_acceleration>5.8</max_acceleration>
       <topic>/model/model_y_juniper/cmd_vel</topic>
+    </plugin>
+    <plugin filename="gz-sim-track-controller-system" name="gz::sim::systems::TrackController">
+      <link>left_track</link><min_velocity>-6</min_velocity><max_velocity>10.8</max_velocity>
+      <min_acceleration>-3</min_acceleration><max_acceleration>2</max_acceleration>
+    </plugin>
+    <plugin filename="gz-sim-track-controller-system" name="gz::sim::systems::TrackController">
+      <link>right_track</link><min_velocity>-6</min_velocity><max_velocity>10.8</max_velocity>
+      <min_acceleration>-3</min_acceleration><max_acceleration>2</max_acceleration>
     </plugin>
   </model>
 </sdf>

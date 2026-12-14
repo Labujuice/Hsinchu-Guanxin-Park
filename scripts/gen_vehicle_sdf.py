@@ -24,7 +24,7 @@ def car_sdf(name,s):
 '''
         joints+=f'''    <joint name="steer_{side}_joint" type="revolute">
       <parent>chassis</parent><child>steer_{side}</child><axis><xyz>0 0 1</xyz>
-      <limit><lower>{-s['max_steer']}</lower><upper>{s['max_steer']}</upper></limit></axis></joint>
+      <limit><lower>{-s['max_steer']}</lower><upper>{s['max_steer']}</upper><effort>100000</effort><velocity>2</velocity></limit></axis></joint>
 '''
         links+=wheel_link(f'wheel_front_{side}',0,0,0,r,w).replace('{MODEL}',name)
         joints+=f'''    <joint name="wheel_front_{side}_joint" type="revolute">
@@ -59,20 +59,29 @@ def car_sdf(name,s):
     </link>
 {links}{joints}
     <plugin filename="gz-sim-ackermann-steering-system" name="gz::sim::systems::AckermannSteering">
-      <left_joint>steer_left_joint</left_joint>
-      <right_joint>steer_right_joint</right_joint>
-      <left_wheel_joint>wheel_rear_left_joint</left_wheel_joint>
-      <right_wheel_joint>wheel_rear_right_joint</right_wheel_joint>
-      <kingpin_width>{tr:.3f}</kingpin_width>
+      <left_joint>wheel_front_left_joint</left_joint>
+      <left_joint>wheel_rear_left_joint</left_joint>
+      <right_joint>wheel_front_right_joint</right_joint>
+      <right_joint>wheel_rear_right_joint</right_joint>
+      <left_steering_joint>steer_left_joint</left_steering_joint>
+      <right_steering_joint>steer_right_joint</right_steering_joint>
       <wheel_base>{wb:.3f}</wheel_base>
       <wheel_separation>{tr:.3f}</wheel_separation>
-      <wheel_radius>{r}</wheel_radius>
-      <max_steer_angle>{s['max_steer']}</max_steer_angle>
+      <steering_limit>{s['max_steer']}</steering_limit>
+      <steer_p_gain>20</steer_p_gain>
       <min_velocity>-{s['max_speed']*0.35:.1f}</min_velocity>
       <max_velocity>{s['max_speed']}</max_velocity>
       <min_acceleration>-{s['accel']*1.6:.1f}</min_acceleration>
       <max_acceleration>{s['accel']}</max_acceleration>
       <topic>/model/{name}/cmd_vel</topic>
+    </plugin>
+    <plugin filename="gz-sim-track-controller-system" name="gz::sim::systems::TrackController">
+      <link>left_track</link><min_velocity>-6</min_velocity><max_velocity>10.8</max_velocity>
+      <min_acceleration>-3</min_acceleration><max_acceleration>2</max_acceleration>
+    </plugin>
+    <plugin filename="gz-sim-track-controller-system" name="gz::sim::systems::TrackController">
+      <link>right_track</link><min_velocity>-6</min_velocity><max_velocity>10.8</max_velocity>
+      <min_acceleration>-3</min_acceleration><max_acceleration>2</max_acceleration>
     </plugin>
   </model>
 </sdf>
@@ -100,6 +109,14 @@ def tank_sdf():
         <always_on>true</always_on><update_rate>30</update_rate><topic>/model/{name}/chase_cam</topic>
       </sensor>
     </link>
+    <link name="left_track"><pose>0 1.05 0.42 0 0 0</pose>
+      <inertial><mass>800</mass><inertia><ixx>300</ixx><iyy>900</iyy><izz>900</izz></inertia></inertial>
+      <collision name="c"><geometry><box><size>5.4 0.55 0.84</size></box></geometry></collision></link>
+    <link name="right_track"><pose>0 -1.05 0.42 0 0 0</pose>
+      <inertial><mass>800</mass><inertia><ixx>300</ixx><iyy>900</iyy><izz>900</izz></inertia></inertial>
+      <collision name="c"><geometry><box><size>5.4 0.55 0.84</size></box></geometry></collision></link>
+    <joint name="left_track_joint" type="fixed"><parent>chassis</parent><child>left_track</child></joint>
+    <joint name="right_track_joint" type="fixed"><parent>chassis</parent><child>right_track</child></joint>
     <link name="turret">
       <pose>0.2 0 1.55 0 0 0</pose>
       <inertial><mass>4500</mass><inertia><ixx>2600</ixx><iyy>3400</iyy><izz>3400</izz></inertia></inertial>
@@ -118,18 +135,20 @@ def tank_sdf():
     </plugin>
     <plugin filename="gz-sim-tracked-vehicle-system" name="gz::sim::systems::TrackedVehicle">
       <left_track>
-        <link>chassis</link>
-        <min_velocity>-6</min_velocity><max_velocity>11</max_velocity>
-        <min_acceleration>-3</min_acceleration><max_acceleration>2</max_acceleration>
-      </left_track>
+        <link>left_track</link></left_track>
       <right_track>
-        <link>chassis</link>
-        <min_velocity>-6</min_velocity><max_velocity>11</max_velocity>
-        <min_acceleration>-3</min_acceleration><max_acceleration>2</max_acceleration>
-      </right_track>
+        <link>right_track</link></right_track>
       <tracks_separation>2.1</tracks_separation>
       <tracks_height>0.84</tracks_height>
       <topic>/model/{name}/cmd_vel</topic>
+    </plugin>
+    <plugin filename="gz-sim-track-controller-system" name="gz::sim::systems::TrackController">
+      <link>left_track</link><min_velocity>-6</min_velocity><max_velocity>10.8</max_velocity>
+      <min_acceleration>-3</min_acceleration><max_acceleration>2</max_acceleration>
+    </plugin>
+    <plugin filename="gz-sim-track-controller-system" name="gz::sim::systems::TrackController">
+      <link>right_track</link><min_velocity>-6</min_velocity><max_velocity>10.8</max_velocity>
+      <min_acceleration>-3</min_acceleration><max_acceleration>2</max_acceleration>
     </plugin>
   </model>
 </sdf>

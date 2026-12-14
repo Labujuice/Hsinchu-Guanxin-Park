@@ -18,6 +18,14 @@
         <always_on>true</always_on><update_rate>30</update_rate><topic>/model/m4_sherman/chase_cam</topic>
       </sensor>
     </link>
+    <link name="left_track"><pose>0 1.05 0.42 0 0 0</pose>
+      <inertial><mass>800</mass><inertia><ixx>300</ixx><iyy>900</iyy><izz>900</izz></inertia></inertial>
+      <collision name="c"><geometry><box><size>5.4 0.55 0.84</size></box></geometry></collision></link>
+    <link name="right_track"><pose>0 -1.05 0.42 0 0 0</pose>
+      <inertial><mass>800</mass><inertia><ixx>300</ixx><iyy>900</iyy><izz>900</izz></inertia></inertial>
+      <collision name="c"><geometry><box><size>5.4 0.55 0.84</size></box></geometry></collision></link>
+    <joint name="left_track_joint" type="fixed"><parent>chassis</parent><child>left_track</child></joint>
+    <joint name="right_track_joint" type="fixed"><parent>chassis</parent><child>right_track</child></joint>
     <link name="turret">
       <pose>0.2 0 1.55 0 0 0</pose>
       <inertial><mass>4500</mass><inertia><ixx>2600</ixx><iyy>3400</iyy><izz>3400</izz></inertia></inertial>
@@ -36,18 +44,20 @@
     </plugin>
     <plugin filename="gz-sim-tracked-vehicle-system" name="gz::sim::systems::TrackedVehicle">
       <left_track>
-        <link>chassis</link>
-        <min_velocity>-6</min_velocity><max_velocity>11</max_velocity>
-        <min_acceleration>-3</min_acceleration><max_acceleration>2</max_acceleration>
-      </left_track>
+        <link>left_track</link></left_track>
       <right_track>
-        <link>chassis</link>
-        <min_velocity>-6</min_velocity><max_velocity>11</max_velocity>
-        <min_acceleration>-3</min_acceleration><max_acceleration>2</max_acceleration>
-      </right_track>
+        <link>right_track</link></right_track>
       <tracks_separation>2.1</tracks_separation>
       <tracks_height>0.84</tracks_height>
       <topic>/model/m4_sherman/cmd_vel</topic>
+    </plugin>
+    <plugin filename="gz-sim-track-controller-system" name="gz::sim::systems::TrackController">
+      <link>left_track</link><min_velocity>-6</min_velocity><max_velocity>10.8</max_velocity>
+      <min_acceleration>-3</min_acceleration><max_acceleration>2</max_acceleration>
+    </plugin>
+    <plugin filename="gz-sim-track-controller-system" name="gz::sim::systems::TrackController">
+      <link>right_track</link><min_velocity>-6</min_velocity><max_velocity>10.8</max_velocity>
+      <min_acceleration>-3</min_acceleration><max_acceleration>2</max_acceleration>
     </plugin>
   </model>
 </sdf>
