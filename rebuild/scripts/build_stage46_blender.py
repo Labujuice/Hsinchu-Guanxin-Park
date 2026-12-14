@@ -430,36 +430,46 @@ def nearest_road_yaw(x,y):
             if dist<bd: bd=dist;best=(pts[i+1][0]-pts[i][0],pts[i+1][1]-pts[i][1],mx,my)
     dx,dy,mx,my=best
     return math.atan2(my-y,mx-x)  # facing direction toward road
+def nearest_facade(x,y,maxd=25):
+    best=None;bd=1e18
+    for b in d['buildings']:
+        pts=b['pts']
+        for i in range(len(pts)):
+            x1,y1=pts[i];x2,y2=pts[(i+1)%len(pts)]
+            dx,dy=x2-x1,y2-y1;L2=dx*dx+dy*dy
+            t=0 if L2==0 else max(0,min(1,((x-x1)*dx+(y-y1)*dy)/L2))
+            px,py=x1+dx*t,y1+dy*t;dist=math.hypot(x-px,y-py)
+            if dist<bd:
+                L=math.sqrt(L2) or 1;ex,ey=dx/L,dy/L
+                # outward normal: away from building centroid
+                cx=sum(q[0] for q in pts)/len(pts);cy=sum(q[1] for q in pts)/len(pts)
+                nx,ny=-ey,ex
+                if (px+nx-cx)**2+(py+ny-cy)**2<(px-cx)**2+(py-cy)**2: nx,ny=-nx,-ny
+                bd=dist;best=(px,py,math.atan2(ey,ex),nx,ny,dist)
+    return best if bd<=maxd else None
 shop_kinds={'convenience','cafe','fast_food','restaurant','bakery','chemist','supermarket','bank','beverages','bar','photo','clinic','pharmacy','post_office','electronics','bicycle'}
 CLOSED={'Warm・窩','貳樓'}
-fronts=[];awnings2=[]
+fronts=[];awnings2=[];pole_signs=[]
 count=0
 for p in d45['pois']:
     if p['kind'] not in shop_kinds or p['name'] in CLOSED: continue
-    face=nearest_road_yaw(p['x'],p['y']); yaw=face+math.radians(90)
-    # search retraction + lateral shift until storefront AND awning clear the
-    # carriageway (awning depth 1.7 -> centre margin 0.85); skip if none works
-    spot=None
-    for lat in (0,3,-3,6,-6,9,-9,12,-12):
-        off=5.5
-        while off>-10.0:
-            fx=p['x']+math.cos(face)*off+math.cos(yaw)*lat
-            fy=p['y']+math.sin(face)*off+math.sin(yaw)*lat
-            ax,ay=fx+math.cos(face)*0.9,fy+math.sin(face)*0.9
-            if not on_road(fx,fy,0.2) and not on_road(ax,ay,0.85):
-                spot=(fx,fy,ax,ay); break
-            off-=0.5
-        if spot: break
-    if not spot:
-        print('SHOP SKIPPED no clear spot',p['name'],round(p['x']),round(p['y'])); continue
-    fx,fy,ax,ay=spot
+    fac=nearest_facade(p['x'],p['y'],30)
+    if not fac:
+        print('SHOP SKIPPED no building',p['name']); continue
+    px,py,yaw,nx,ny,dist=fac
+    fx,fy=px+nx*0.25,py+ny*0.25
+    if on_road(fx,fy,0.2):
+        print('SHOP SKIPPED facade on road',p['name']); continue
     fronts.append(box(fx,fy,1.7,7.5,0.3,3.4,yaw))
-    awnings2.append(box(ax,ay,3.35,8,1.7,0.14,yaw))
+    awnings2.append(box(px+nx*1.0,py+ny*1.0,3.35,8,1.7,0.14,yaw))
     col=BRAND.get(p['name'],(0.16,0.16,0.18))
-    sx,sy=fx+math.cos(face)*0.3,fy+math.sin(face)*0.3
-    nm=p['name'][:8]
-    text_sign(f"sign_{count}",nm,sx,sy,4.6,1.5,yaw,col)
+    if p['name'] in ('康是美',):
+        pole_signs.append(cyl(px+nx*3,py+ny*3,4.5,0.18,9,8))
+        text_sign(f"sign_{count}",p['name'][:8],px+nx*3,py+ny*3,8.6,1.5,yaw,col)
+    else:
+        text_sign(f"sign_{count}",p['name'][:8],px+nx*0.45,py+ny*0.45,4.6,1.5,yaw,col)
     count+=1
+emit('sign_poles',pole_signs,'pole')
 emit('shop_storefronts',fronts,'glass'); emit('shop_awnings2',awnings2,'white')
 print('SHOP SIGNS',count)
 
@@ -505,9 +515,11 @@ for road,shops in by_road.items():
                 sx,sy=x+ax*shift+nx*sd*(width/2+3.5),y+ay*shift+ny*sd*(width/2+3.5)
                 near_bld=any(min(_seg_dist(sx,sy,b['pts'][i][0],b['pts'][i][1],b['pts'][(i+1)%len(b['pts'])][0],b['pts'][(i+1)%len(b['pts'])][1]) for i in range(len(b['pts'])))<14 for b in d['buildings'])
                 if clear_spot(sx,sy) and near_bld:
-                    yaw=math.atan2(ay,ax)
+                    fac=nearest_facade(sx,sy,16)
+                    if not fac: continue
+                    px,py,yaw,nx,ny,dist=fac
                     col=BRAND.get(s['name'],(0.16,0.16,0.18))
-                    text_sign(f"extra_sign_{extra_count}",s['name'][:8],sx,sy,4.4,1.25,yaw if sd>0 else yaw+math.radians(180),col)
+                    text_sign(f"extra_sign_{extra_count}",s['name'][:8],px+nx*0.45,py+ny*0.45,4.4,1.25,yaw,col)
                     extra_count+=1; placed=True; break
             if placed: break
 print('EXTRA SHOP SIGNS',extra_count)
