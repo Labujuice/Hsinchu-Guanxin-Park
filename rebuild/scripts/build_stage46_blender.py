@@ -45,8 +45,8 @@ def mat(name,color):
     bsdf.inputs['Base Color'].default_value=(*color,1)
     bsdf.inputs['Roughness'].default_value=0.95
     return m
-M={'asphalt':mat('asphalt',(0.05,0.05,0.06)),'sidewalk':mat('sidewalk',(0.62,0.62,0.60)),
-   'ground':mat('ground',(0.42,0.48,0.38)),'park':mat('park',(0.35,0.62,0.35)),
+M={'asphalt':mat('asphalt',(0.16,0.16,0.18)),'sidewalk':mat('sidewalk',(0.62,0.62,0.60)),
+   'ground':mat('ground',(0.30,0.38,0.28)),'park':mat('park',(0.35,0.62,0.35)),
    'building':mat('building_wall',(0.72,0.70,0.66)),'roof':mat('roof',(0.45,0.44,0.43)),'tower':mat('tower_wall',(0.66,0.68,0.72)),'marking':mat('marking',(0.95,0.95,0.92)),
    'yellow':mat('marking_yellow',(0.95,0.75,0.15))}
 
@@ -853,14 +853,14 @@ fill=[];sw_fill=[]
 for r in d['roads']:
     z=0.145+r['width']*0.002
     for x,y in r['pts']:
-        fill.append(cyl(x,y,z,r['width']/2+0.8,0.03,10))
+        fill.append(cyl(x,y,z,r['width']/2+0.2,0.03,10))
     if r['width']<9:
         for x,y,yaw in along(r['pts'],4.0):
             fill.append(cyl(x,y,z,r['width']/2,0.03,8))
         if r['width']>=8: sw_fill.append(cyl(x,y,0.105,r['width']/2+2.5,0.03,10))
 for ix,iy,rids,maxw,sig in INTER:
-    fill.append(cyl(ix,iy,0.145+maxw*0.002,maxw/2+1.5,0.03,18))
-    sw_fill.append(cyl(ix,iy,0.105,maxw/2+4.0,0.03,18))
+    fill.append(cyl(ix,iy,0.145+maxw*0.002,maxw/2+0.5,0.03,18))
+    sw_fill.append(cyl(ix,iy,0.105,maxw/2+2.8,0.03,18))
 emit('road_hole_fill',fill,'asphalt'); emit('sidewalk_hole_fill',sw_fill,'sidewalk')
 print('HOLE FILL discs',len(fill))
 
