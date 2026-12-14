@@ -1,16 +1,18 @@
 # Vehicles
 
 Blender 程序化建模（`scripts/build_vehicles_blender.py`）→ GLB → SDF（`scripts/gen_vehicle_sdf.py`）。
-GLB 不進版控，首次使用先 build。
+GLB 不進版控，首次使用先 build。參數經網路規格核實（2026-12-14）：
 
-| 車款 | 長×寬×高 (m) | 軸距 | 極速 | 加速 | 最大轉向 | 最小迴轉半徑約 |
-|---|---|---|---|---|---|---|
-| Tesla Model Y Juniper | 4.79×1.92×1.62 | 2.89 | 200 km/h | 5.5 m/s² | 0.55 rad | 4.7 m |
-| Toyota Corolla 2015 | 4.63×1.78×1.46 | 2.70 | 180 km/h | 3.2 m/s² | 0.60 rad | 3.9 m |
-| Toyota GR Yaris | 4.00×1.81×1.46 | 2.56 | 230 km/h | 6.2 m/s² | 0.62 rad | 3.6 m |
-| M4 Sherman | 5.89×2.62×2.74 | 履帶 | 40 km/h | 2.0 m/s² | 原地迴轉 | 0 |
+| 車款 | 長×寬×高 (m) | 軸距 | 輪距 | 極速 | 0-100 | 最小迴轉直徑 | 最大轉向角 |
+|---|---|---|---|---|---|---|---|
+| Tesla Model Y Juniper LR | 4.79×1.92×1.624 | 2.89 | 1.636 | 201 km/h | 4.8 s | 12.13 m | 0.445 rad |
+| Toyota Corolla 2015 (E170 1.6) | 4.62×1.775×1.465 | 2.70 | 1.535 | 190 km/h | 10.0 s | 10.8 m | 0.464 rad |
+| Toyota GR Yaris | 3.995×1.805×1.455 | 2.56 | 1.536 | 230 km/h | 5.2 s | 10.6 m | 0.450 rad |
+| M4 Sherman | 5.89×2.62×2.74 | 履帶 | 2.1 | 39 km/h | — | 原地迴轉 | 砲塔 360°/15 s |
 
-迴轉半徑 = 軸距 / tan(最大轉向角)，由 AckermannSteering plugin 依各車參數計算。
+最大轉向角由迴轉半徑反推：atan(軸距/迴轉半徑)。加速上限取 0-100 平均加速度。
+來源：auto-data.net（Model Y Juniper / Corolla E170）、Toyota 官方規格（GR Yaris）、
+Wikipedia/wardrawings（M4 Sherman）。
 
 ## 駕駛
 

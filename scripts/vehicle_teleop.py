@@ -11,7 +11,7 @@ except ImportError:
     from gz.msgs.twist_pb2 import Twist
     from gz.msgs.double_pb2 import Double
 
-SPECS={'model_y_juniper':(55.6,0.55),'corolla_2015':(50.0,0.60),'gr_yaris':(64.0,0.62),'m4_sherman':(11.0,0.9)}
+SPECS={'model_y_juniper':(55.8,0.445),'corolla_2015':(52.8,0.464),'gr_yaris':(63.9,0.450),'m4_sherman':(11.0,0.9)}
 
 def main():
     name=sys.argv[1] if len(sys.argv)>1 else 'gr_yaris'

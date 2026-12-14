@@ -110,12 +110,12 @@ def interior(L,W,H):
     return dark,seat,mirror
 
 VEHICLES={
- 'model_y_juniper':dict(L=4.79,W=1.92,H=1.62,wheelbase=2.89,track=1.64,wheel_r=0.36,wheel_w=0.255,
-   style='suv',color=(0.75,0.76,0.78),max_speed=55.6,accel=5.5,max_steer=0.55),
- 'corolla_2015':dict(L=4.63,W=1.78,H=1.46,wheelbase=2.70,track=1.53,wheel_r=0.32,wheel_w=0.205,
-   style='sedan',color=(0.55,0.08,0.08),max_speed=50.0,accel=3.2,max_steer=0.60),
- 'gr_yaris':dict(L=4.00,W=1.81,H=1.46,wheelbase=2.56,track=1.54,wheel_r=0.33,wheel_w=0.225,
-   style='hatch',color=(0.92,0.92,0.92),max_speed=64.0,accel=6.2,max_steer=0.62),
+ 'model_y_juniper':dict(L=4.79,W=1.92,H=1.62,wheelbase=2.89,track=1.636,wheel_r=0.36,wheel_w=0.255,
+   style='suv',color=(0.75,0.76,0.78),max_speed=55.8,accel=5.8,max_steer=0.445),
+ 'corolla_2015':dict(L=4.62,W=1.775,H=1.465,wheelbase=2.70,track=1.535,wheel_r=0.32,wheel_w=0.205,
+   style='sedan',color=(0.55,0.08,0.08),max_speed=52.8,accel=2.8,max_steer=0.464),
+ 'gr_yaris':dict(L=3.995,W=1.805,H=1.455,wheelbase=2.56,track=1.536,wheel_r=0.33,wheel_w=0.225,
+   style='hatch',color=(0.92,0.92,0.92),max_speed=63.9,accel=5.3,max_steer=0.450),
 }
 
 def build_car(name,spec):
