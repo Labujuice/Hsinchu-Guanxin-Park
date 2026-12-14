@@ -182,7 +182,6 @@ def detail_car(name,spec,paint,glass,dark,lightm,tailm):
     frames=[]
     for fy in (-W*0.415,W*0.415):
         frames.append(box(-L*0.08,fy,H*0.615,L*0.52,0.025,0.04))
-        frames.append(box(-L*0.10,fy,H*0.80,0.06,0.025,H*0.36))
     emit('window_frames',frames,chrome)
     # hood crease lines
     creases=[]
