@@ -882,7 +882,7 @@ for r in d['roads']:
         if cosang<0.86:  # bend > ~30 degrees
             cx,cy=pts[i]; rad=r['width']/2; n=12
             verts=[(cx,cy,z)]+[(cx+rad*math.cos(2*math.pi*k/n),cy+rad*math.sin(2*math.pi*k/n),z) for k in range(n)]
-            faces=[(0,1+(k+1)%n,1+k) for k in range(n)]
+            faces=[(0,1+k,1+(k+1)%n) for k in range(n)]  # CCW from above: normal +Z (was CW, black in gz)
             fill.append((verts,faces))
 emit('road_hole_fill',fill,'asphalt')
 print('HOLE FILL discs',len(fill))
