@@ -178,7 +178,7 @@ def box(cx,cy,cz,sx,sy,sz,yaw=0):
     for dz in (-sz/2,sz/2):
         for dx,dy in ((-sx/2,-sy/2),(sx/2,-sy/2),(sx/2,sy/2),(-sx/2,sy/2)):
             verts.append((cx+dx*c-dy*sn,cy+dx*sn+dy*c,cz+dz))
-    faces=[(0,1,2,3),(4,7,6,5),(0,4,5,1),(1,5,6,2),(2,6,7,3),(3,7,4,0)]
+    faces=[(3,2,1,0),(5,6,7,4),(1,5,4,0),(2,6,5,1),(3,7,6,2),(0,4,7,3)]  # outward normals (was inside-out: hollow shells in gz)
     return verts,faces
 def cyl(cx,cy,cz,r,h,n=8):
     verts=[(cx+r*math.cos(2*math.pi*i/n),cy+r*math.sin(2*math.pi*i/n),cz-h/2) for i in range(n)]+[(cx+r*math.cos(2*math.pi*i/n),cy+r*math.sin(2*math.pi*i/n),cz+h/2) for i in range(n)]
@@ -886,6 +886,27 @@ for r in d['roads']:
             fill.append((verts,faces))
 emit('road_hole_fill',fill,'asphalt')
 print('HOLE FILL discs',len(fill))
+
+# Infill townhouses where OSM footprints are missing (west old settlement etc.)
+infill=[];infill_roofs=[];placed_pts=[]
+for r in d['roads']:
+    if r['width']<7: continue
+    for x,y,yaw in along(r['pts'],24.0):
+        for sd in (1,-1):
+            nx,ny=-math.sin(yaw),math.cos(yaw)
+            bx,by=x+nx*sd*(r['width']/2+9),y+ny*sd*(r['width']/2+9)
+            if bx>180 or bx<-380 or by<-120 or by>700: continue
+            if on_road(bx,by,4) or in_building(bx,by): continue
+            if any(math.hypot(bx-sum(q[0] for q in b['pts'])/len(b['pts']),by-sum(q[1] for q in b['pts'])/len(b['pts']))<30 for b in d['buildings']): continue
+            if any(in_poly(bx,by,pk['pts']) for pk in d['parks']): continue
+            if any(math.hypot(bx-px,by-py)<22 for px,py in placed_pts): continue
+            if any(math.hypot(bx-p['x'],by-p['y'])<8 for p in d45['pois']): continue
+            h=random.choice([9.6,12.8,12.8,16.0])
+            infill.append(box(bx,by,h/2,11,10,h,yaw))
+            infill_roofs.append(box(bx,by,h+0.15,11.2,10.2,0.3,yaw))
+            placed_pts.append((bx,by))
+emit('infill_buildings',infill,'building'); emit('infill_roofs',infill_roofs,'roof')
+print('INFILL BUILDINGS',len(infill))
 
 # stats
 tris=sum(len(o.data.polygons) for o in scene.objects if o.type=='MESH')
