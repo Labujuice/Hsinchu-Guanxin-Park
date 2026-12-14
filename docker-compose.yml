@@ -1,5 +1,3 @@
-version: '3.8'
-
 services:
   guanxin_sim:
     image: guanxin_sim:latest

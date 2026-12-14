@@ -1,6 +1,30 @@
+# ROS 2 / colcon build outputs
 build/
 install/
 log/
+
+# Python / editor
 __pycache__/
 *.pyc
 .vscode/
+
+# Blender & generated GLB meshes (reproduce via scripts/build_stage*.py)
+*.blend
+*.blend1
+src/guanxin_sim/models/*/meshes/*.glb
+
+# Rendered preview images
+stage1_true_scale_god_view.png
+stage*_god_view.png
+stage*_oblique.png
+stage*_park.png
+stage*_shops.png
+stage*_station.png
+stage*_street.png
+
+# Raw OSM/Overpass download (data/stage2_data.json is committed)
+data/osm_raw.json
+
+# Camera frames saved by guanxin_verify.sdf
+frames_top/
+frames_oblique/

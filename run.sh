@@ -1,80 +1,70 @@
 #!/bin/bash
 set -e
 
-# 允許本機 X11 顯示連接
-xhost +local:root > /dev/null 2>&1 || true
+REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+MODELS_DIR="${REPO_ROOT}/src/guanxin_sim/models"
+WORLDS_DIR="${REPO_ROOT}/src/guanxin_sim/worlds"
+CITY_GLB="${MODELS_DIR}/guanxin_city/meshes/visual.glb"
+ROADS_GLB="${MODELS_DIR}/guanxin_roads/meshes/visual.glb"
 
-# 檢查 NVIDIA GPU 與驅動是否正常運作
-GPU_FLAG=""
-if nvidia-smi &> /dev/null; then
-    echo "[run.sh] 檢測到可用 NVIDIA GPU，啟用 GPU 加速模式 (--gpus all)"
-    GPU_FLAG="--gpus all"
-else
-    echo "[run.sh] 未檢測到可用 NVIDIA 驅動或 GPU，啟用 Mesa / DRI CPU 渲染模式"
-fi
-
-# 檢查是否有 DRI 設備以支援 Intel / AMD / 軟體 Mesa 加速
-DRI_FLAG=""
-if [ -d /dev/dri ]; then
-    DRI_FLAG="--device /dev/dri:/dev/dri"
-fi
-
-# 如果未建置映像檔，提示先建置
-if [[ "$(docker images -q guanxin_sim:latest 2> /dev/null)" == "" ]]; then
-    echo "[run.sh] 找不到 guanxin_sim:latest 映像檔，開始自動執行建置..."
-    docker build -t guanxin_sim:latest .
-fi
-
-# ==================== 汽車模組開關解析 (Vehicle Switch Option) ====================
-ENABLE_CAR=""
+MODE="docker"
+WORLD_FILE="guanxin.sdf"
+RUN_SIM="true"
+BUILD_MODEL="false"
 CUSTOM_COMMAND=()
 
-# 優先檢查環境變數
-if [[ -n "${ENABLE_CAR}" ]]; then
-    if [[ "${ENABLE_CAR}" == "0" || "${ENABLE_CAR}" == "false" || "${ENABLE_CAR}" == "no" ]]; then
-        ENABLE_CAR="false"
-    else
-        ENABLE_CAR="true"
-    fi
-elif [[ -n "${WITH_CAR}" ]]; then
-    if [[ "${WITH_CAR}" == "0" || "${WITH_CAR}" == "false" || "${WITH_CAR}" == "no" ]]; then
-        ENABLE_CAR="false"
-    else
-        ENABLE_CAR="true"
-    fi
-fi
-
-# 解析命令列參數
 while [[ $# -gt 0 ]]; do
     case "$1" in
-        --no-car|--map-only|-m|--map|--no-vehicle)
-            ENABLE_CAR="false"
+        --local|-l)
+            MODE="local"
             shift
             ;;
-        --car|--with-car|-c|--vehicle)
-            ENABLE_CAR="true"
+        --docker|-d)
+            MODE="docker"
+            shift
+            ;;
+        --build|-b)
+            BUILD_MODEL="true"
+            shift
+            ;;
+        --roads)
+            WORLD_FILE="guanxin_roads.sdf"
+            shift
+            ;;
+        --verify)
+            WORLD_FILE="guanxin_verify.sdf"
+            RUN_SIM="false"
+            shift
+            ;;
+        --paused|-p)
+            RUN_SIM="false"
+            shift
+            ;;
+        --run|-r)
+            RUN_SIM="true"
             shift
             ;;
         --help|-h)
             echo "================================================================="
-            echo "  關新路自駕與街區模擬啟動腳本 (Hsinchu Guanxin Sim Launcher)"
+            echo "  新竹關新路街區模擬啟動腳本 (Hsinchu Guanxin Park Launcher)"
             echo "================================================================="
-            echo "用法: $0 [選項] [自訂指令]"
+            echo "用法: $0 [選項] [自訂 Docker 指令]"
             echo ""
-            echo "選項 (汽車模組開關):"
-            echo "  --car, -c, --with-car       開啟汽車模組 (載入 Model Y、相機串流、鍵盤操控視窗)"
-            echo "  --no-car, -m, --map-only    關閉汽車模組 (純地圖檢視/編輯模式：僅啟動 Gazebo 世界)"
-            echo "  --help, -h                  顯示此說明訊息"
+            echo "選項:"
+            echo "  --local, -l    使用本機 gz sim 直接啟動 (不進 Docker)"
+            echo "  --docker, -d   使用 Docker 容器啟動 (預設，ROS 2 Jazzy + Gazebo Harmonic)"
+            echo "  --build, -b    啟動前先以本機 Blender 重新產生 GLB 模型"
+            echo "  --roads        載入純路網世界 (guanxin_roads.sdf)"
+            echo "  --verify       載入相機驗證世界 (guanxin_verify.sdf，預設暫停避免持續存圖)"
+            echo "  --paused, -p   以暫停狀態啟動 Gazebo"
+            echo "  --run, -r      啟動後立即執行模擬"
+            echo "  --help, -h     顯示此說明訊息"
             echo ""
-            echo "環境變數控制:"
-            echo "  ENABLE_CAR=0 $0             以純地圖模式啟動"
-            echo "  ENABLE_CAR=1 $0             以完整車輛模擬模式啟動"
-            echo ""
-            echo "常用執行範例:"
-            echo "  $0                          預設啟動 (若在終端會提示選擇模式，6秒預設開啟汽車)"
-            echo "  $0 -m                       直接以地圖純檢視模式啟動 (不載入汽車)"
-            echo "  $0 -c                       直接以完整模擬模式啟動 (含 Model Y 與操控)"
-            echo "  $0 bash                     進入容器 Bash 互動終端"
+            echo "常用範例:"
+            echo "  $0             在 Docker 中啟動主世界 guanxin.sdf"
+            echo "  $0 --local     直接用本機 gz sim 啟動主世界 guanxin.sdf"
+            echo "  $0 --build -l  用 Blender 重建最新 GLB 後以本機 gz sim 啟動"
+            echo "  $0 bash        進入 Docker 容器 Bash 終端"
             echo "================================================================="
             exit 0
             ;;
@@ -85,45 +75,78 @@ while [[ $# -gt 0 ]]; do
     esac
 done
 
-# 若使用者未指定自訂指令，且尚未決定開關：
-if [ ${#CUSTOM_COMMAND[@]} -eq 0 ]; then
-    if [ -z "$ENABLE_CAR" ]; then
-        if [ -t 0 ]; then
-            # 互動終端模式：提供選單開關詢問
-            echo "================================================================="
-            echo "  🚗 關新路模擬系統啟動選項 (請選擇是否開啟汽車模組)"
-            echo "================================================================="
-            echo "  [1] 完整模擬模式 (開啟汽車模組: 載入 Model Y、相機視窗、鍵盤操控)"
-            echo "  [2] 地圖純檢視模式 (關閉汽車模組: 僅載入街區世界，平常改地圖專用)"
-            echo "================================================================="
-            read -t 6 -p "請選擇啟動模式 [1/2] (預設 1，6 秒後自動啟動): " MODE_CHOICE || MODE_CHOICE=""
-            echo ""
-            case "$MODE_CHOICE" in
-                2|m|map|no|false)
-                    ENABLE_CAR="false"
-                    ;;
-                *)
-                    ENABLE_CAR="true"
-                    ;;
-            esac
-        else
-            # 非互動終端 (如背景任務或腳本)：預設開啟汽車模組
-            ENABLE_CAR="true"
-        fi
+# 依需要執行 Blender 建置
+if [ "$BUILD_MODEL" = "true" ]; then
+    if ! command -v blender &> /dev/null; then
+        echo "[run.sh] 找不到 blender，請先安裝 Blender 後再使用 --build。"
+        exit 1
     fi
-
-    if [ "$ENABLE_CAR" = "true" ]; then
-        echo "[run.sh] 🚀 啟動模式: 【完整模擬模式】(已開啟汽車模組: Model Y + 相機視窗 + 鍵盤操控)"
+    if [ "$WORLD_FILE" = "guanxin_roads.sdf" ]; then
+        echo "[run.sh] 正在以 Blender 建置純路網模型 (guanxin_roads)..."
+        blender -b -P "${REPO_ROOT}/scripts/build_stage2_blender.py"
     else
-        echo "[run.sh] 🗺️ 啟動模式: 【地圖純檢視模式】(已關閉汽車模組: 僅載入世界，適合編輯與檢視地圖)"
+        echo "[run.sh] 正在以 Blender 建置主街區模型 (guanxin_city)..."
+        blender -b -P "${REPO_ROOT}/scripts/build_stage46_blender.py"
     fi
-    COMMAND="ros2 launch guanxin_sim sim.launch.py enable_vehicle:=$ENABLE_CAR"
+fi
+
+# 檢查所需 GLB 是否存在 (未執行自訂指令時)
+if [ ${#CUSTOM_COMMAND[@]} -eq 0 ]; then
+    if [ "$WORLD_FILE" = "guanxin_roads.sdf" ] && [ ! -f "$ROADS_GLB" ]; then
+        echo "[run.sh] 找不到 ${ROADS_GLB}"
+        echo "[run.sh] 請先執行: blender -b -P scripts/build_stage2_blender.py (或加 --build)"
+        exit 1
+    elif [ "$WORLD_FILE" != "guanxin_roads.sdf" ] && [ ! -f "$CITY_GLB" ]; then
+        echo "[run.sh] 找不到 ${CITY_GLB}"
+        echo "[run.sh] 請先執行: blender -b -P scripts/build_stage46_blender.py (或加 --build)"
+        exit 1
+    fi
+fi
+
+# ==================== 本機 Gazebo 直接啟動 ====================
+if [ "$MODE" = "local" ]; then
+    if ! command -v gz &> /dev/null; then
+        echo "[run.sh] 本機找不到 gz，請改用 Docker 模式或安裝 Gazebo Sim。"
+        exit 1
+    fi
+    GZ_ARGS=()
+    if [ "$RUN_SIM" = "true" ]; then
+        GZ_ARGS+=("-r")
+    fi
+    GZ_ARGS+=("${WORLDS_DIR}/${WORLD_FILE}")
+    echo "[run.sh] 以本機 gz sim 啟動: ${WORLD_FILE} (run=${RUN_SIM})"
+    export GZ_SIM_RESOURCE_PATH="${MODELS_DIR}${GZ_SIM_RESOURCE_PATH:+:${GZ_SIM_RESOURCE_PATH}}"
+    exec gz sim "${GZ_ARGS[@]}"
+fi
+
+# ==================== Docker 容器啟動 ====================
+xhost +local:root > /dev/null 2>&1 || true
+
+GPU_FLAG=""
+if nvidia-smi &> /dev/null; then
+    echo "[run.sh] 檢測到可用 NVIDIA GPU，啟用 GPU 加速模式 (--gpus all)"
+    GPU_FLAG="--gpus all"
+else
+    echo "[run.sh] 未檢測到可用 NVIDIA 驅動或 GPU，啟用 Mesa / DRI CPU 渲染模式"
+fi
+
+DRI_FLAG=""
+if [ -d /dev/dri ]; then
+    DRI_FLAG="--device /dev/dri:/dev/dri"
+fi
+
+if [[ "$(docker images -q guanxin_sim:latest 2> /dev/null)" == "" ]]; then
+    echo "[run.sh] 找不到 guanxin_sim:latest 映像檔，開始自動執行建置..."
+    docker build -t guanxin_sim:latest "${REPO_ROOT}"
+fi
+
+if [ ${#CUSTOM_COMMAND[@]} -eq 0 ]; then
+    COMMAND="ros2 launch guanxin_sim sim.launch.py world:=${WORLD_FILE} run:=${RUN_SIM}"
+    echo "[run.sh] 啟動 Docker 模擬: ${WORLD_FILE} (run=${RUN_SIM})"
 else
     COMMAND="${CUSTOM_COMMAND[*]}"
     echo "[run.sh] 執行自訂指令: $COMMAND"
 fi
-
-echo "[run.sh] 正在啟動 guanxin_sim_container..."
 
 docker run -it --rm \
     $GPU_FLAG \
@@ -132,7 +155,7 @@ docker run -it --rm \
     --ipc=host \
     -e DISPLAY="${DISPLAY:-:0}" \
     -v /tmp/.X11-unix:/tmp/.X11-unix:rw \
-    -v "$(pwd)/src:/ros2_ws/src" \
+    -v "${REPO_ROOT}/src:/ros2_ws/src" \
     --name guanxin_sim_container \
     guanxin_sim:latest \
     bash -c "source /opt/ros/jazzy/setup.bash && colcon build --symlink-install > /dev/null && source /ros2_ws/install/setup.bash && $COMMAND"
