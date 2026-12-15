@@ -27,13 +27,13 @@
       <pose>0.000 0.000 0.000 0 0 0</pose>
       <inertial><mass>12</mass><inertia><ixx>0.6</ixx><iyy>0.6</iyy><izz>0.6</izz></inertia></inertial>
       <visual name="v"><geometry><mesh><uri>model://corolla_2015/meshes/wheel.glb</uri></mesh></geometry></visual>
-      <collision name="c"><geometry><cylinder><radius>0.32</radius><length>0.205</length></cylinder></geometry>
+      <collision name="c"><pose>0 0 0 1.5707963 0 0</pose><geometry><cylinder><radius>0.32</radius><length>0.205</length></cylinder></geometry>
         <surface><friction><ode><mu>1.2</mu><mu2>1.2</mu2></ode></friction></surface></collision>
     </link>    <link name="wheel_rear_left">
       <pose>-1.350 0.767 0.320 0 0 0</pose>
       <inertial><mass>12</mass><inertia><ixx>0.6</ixx><iyy>0.6</iyy><izz>0.6</izz></inertia></inertial>
       <visual name="v"><geometry><mesh><uri>model://corolla_2015/meshes/wheel.glb</uri></mesh></geometry></visual>
-      <collision name="c"><geometry><cylinder><radius>0.32</radius><length>0.205</length></cylinder></geometry>
+      <collision name="c"><pose>0 0 0 1.5707963 0 0</pose><geometry><cylinder><radius>0.32</radius><length>0.205</length></cylinder></geometry>
         <surface><friction><ode><mu>1.2</mu><mu2>1.2</mu2></ode></friction></surface></collision>
     </link>    <link name="steer_right"><pose>1.350 -0.767 0.320 0 0 0</pose>
       <inertial><mass>2</mass><inertia><ixx>0.05</ixx><iyy>0.05</iyy><izz>0.05</izz></inertia></inertial></link>
@@ -41,13 +41,13 @@
       <pose>0.000 0.000 0.000 0 0 0</pose>
       <inertial><mass>12</mass><inertia><ixx>0.6</ixx><iyy>0.6</iyy><izz>0.6</izz></inertia></inertial>
       <visual name="v"><geometry><mesh><uri>model://corolla_2015/meshes/wheel.glb</uri></mesh></geometry></visual>
-      <collision name="c"><geometry><cylinder><radius>0.32</radius><length>0.205</length></cylinder></geometry>
+      <collision name="c"><pose>0 0 0 1.5707963 0 0</pose><geometry><cylinder><radius>0.32</radius><length>0.205</length></cylinder></geometry>
         <surface><friction><ode><mu>1.2</mu><mu2>1.2</mu2></ode></friction></surface></collision>
     </link>    <link name="wheel_rear_right">
       <pose>-1.350 -0.767 0.320 0 0 0</pose>
       <inertial><mass>12</mass><inertia><ixx>0.6</ixx><iyy>0.6</iyy><izz>0.6</izz></inertia></inertial>
       <visual name="v"><geometry><mesh><uri>model://corolla_2015/meshes/wheel.glb</uri></mesh></geometry></visual>
-      <collision name="c"><geometry><cylinder><radius>0.32</radius><length>0.205</length></cylinder></geometry>
+      <collision name="c"><pose>0 0 0 1.5707963 0 0</pose><geometry><cylinder><radius>0.32</radius><length>0.205</length></cylinder></geometry>
         <surface><friction><ode><mu>1.2</mu><mu2>1.2</mu2></ode></friction></surface></collision>
     </link>    <joint name="steer_left_joint" type="revolute">
       <parent>chassis</parent><child>steer_left</child><axis><xyz>0 0 1</xyz>
@@ -71,6 +71,7 @@
       <right_joint>wheel_rear_right_joint</right_joint>
       <left_steering_joint>steer_left_joint</left_steering_joint>
       <right_steering_joint>steer_right_joint</right_steering_joint>
+      <wheel_radius>0.320</wheel_radius>
       <wheel_base>2.700</wheel_base>
       <wheel_separation>1.535</wheel_separation>
       <steering_limit>0.464</steering_limit>
@@ -80,14 +81,6 @@
       <min_acceleration>-4.5</min_acceleration>
       <max_acceleration>2.8</max_acceleration>
       <topic>/model/corolla_2015/cmd_vel</topic>
-    </plugin>
-    <plugin filename="gz-sim-track-controller-system" name="gz::sim::systems::TrackController">
-      <link>left_track</link><min_velocity>-6</min_velocity><max_velocity>10.8</max_velocity>
-      <min_acceleration>-3</min_acceleration><max_acceleration>2</max_acceleration>
-    </plugin>
-    <plugin filename="gz-sim-track-controller-system" name="gz::sim::systems::TrackController">
-      <link>right_track</link><min_velocity>-6</min_velocity><max_velocity>10.8</max_velocity>
-      <min_acceleration>-3</min_acceleration><max_acceleration>2</max_acceleration>
     </plugin>
   </model>
 </sdf>

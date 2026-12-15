@@ -9,7 +9,7 @@ def wheel_link(name,x,y,z,r,w):
       <pose>{x:.3f} {y:.3f} {z:.3f} 0 0 0</pose>
       <inertial><mass>12</mass><inertia><ixx>0.6</ixx><iyy>0.6</iyy><izz>0.6</izz></inertia></inertial>
       <visual name="v"><geometry><mesh><uri>model://{{MODEL}}/meshes/wheel.glb</uri></mesh></geometry></visual>
-      <collision name="c"><geometry><cylinder><radius>{r}</radius><length>{w}</length></cylinder></geometry>
+      <collision name="c"><pose>0 0 0 1.5707963 0 0</pose><geometry><cylinder><radius>{r}</radius><length>{w}</length></cylinder></geometry>
         <surface><friction><ode><mu>1.2</mu><mu2>1.2</mu2></ode></friction></surface></collision>
     </link>'''
 
@@ -65,6 +65,7 @@ def car_sdf(name,s):
       <right_joint>wheel_rear_right_joint</right_joint>
       <left_steering_joint>steer_left_joint</left_steering_joint>
       <right_steering_joint>steer_right_joint</right_steering_joint>
+      <wheel_radius>{r:.3f}</wheel_radius>
       <wheel_base>{wb:.3f}</wheel_base>
       <wheel_separation>{tr:.3f}</wheel_separation>
       <steering_limit>{s['max_steer']}</steering_limit>
@@ -74,14 +75,6 @@ def car_sdf(name,s):
       <min_acceleration>-{s['accel']*1.6:.1f}</min_acceleration>
       <max_acceleration>{s['accel']}</max_acceleration>
       <topic>/model/{name}/cmd_vel</topic>
-    </plugin>
-    <plugin filename="gz-sim-track-controller-system" name="gz::sim::systems::TrackController">
-      <link>left_track</link><min_velocity>-6</min_velocity><max_velocity>10.8</max_velocity>
-      <min_acceleration>-3</min_acceleration><max_acceleration>2</max_acceleration>
-    </plugin>
-    <plugin filename="gz-sim-track-controller-system" name="gz::sim::systems::TrackController">
-      <link>right_track</link><min_velocity>-6</min_velocity><max_velocity>10.8</max_velocity>
-      <min_acceleration>-3</min_acceleration><max_acceleration>2</max_acceleration>
     </plugin>
   </model>
 </sdf>

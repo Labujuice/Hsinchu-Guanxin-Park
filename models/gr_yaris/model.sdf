@@ -27,13 +27,13 @@
       <pose>0.000 0.000 0.000 0 0 0</pose>
       <inertial><mass>12</mass><inertia><ixx>0.6</ixx><iyy>0.6</iyy><izz>0.6</izz></inertia></inertial>
       <visual name="v"><geometry><mesh><uri>model://gr_yaris/meshes/wheel.glb</uri></mesh></geometry></visual>
-      <collision name="c"><geometry><cylinder><radius>0.33</radius><length>0.225</length></cylinder></geometry>
+      <collision name="c"><pose>0 0 0 1.5707963 0 0</pose><geometry><cylinder><radius>0.33</radius><length>0.225</length></cylinder></geometry>
         <surface><friction><ode><mu>1.2</mu><mu2>1.2</mu2></ode></friction></surface></collision>
     </link>    <link name="wheel_rear_left">
       <pose>-1.280 0.768 0.330 0 0 0</pose>
       <inertial><mass>12</mass><inertia><ixx>0.6</ixx><iyy>0.6</iyy><izz>0.6</izz></inertia></inertial>
       <visual name="v"><geometry><mesh><uri>model://gr_yaris/meshes/wheel.glb</uri></mesh></geometry></visual>
-      <collision name="c"><geometry><cylinder><radius>0.33</radius><length>0.225</length></cylinder></geometry>
+      <collision name="c"><pose>0 0 0 1.5707963 0 0</pose><geometry><cylinder><radius>0.33</radius><length>0.225</length></cylinder></geometry>
         <surface><friction><ode><mu>1.2</mu><mu2>1.2</mu2></ode></friction></surface></collision>
     </link>    <link name="steer_right"><pose>1.280 -0.768 0.330 0 0 0</pose>
       <inertial><mass>2</mass><inertia><ixx>0.05</ixx><iyy>0.05</iyy><izz>0.05</izz></inertia></inertial></link>
@@ -41,13 +41,13 @@
       <pose>0.000 0.000 0.000 0 0 0</pose>
       <inertial><mass>12</mass><inertia><ixx>0.6</ixx><iyy>0.6</iyy><izz>0.6</izz></inertia></inertial>
       <visual name="v"><geometry><mesh><uri>model://gr_yaris/meshes/wheel.glb</uri></mesh></geometry></visual>
-      <collision name="c"><geometry><cylinder><radius>0.33</radius><length>0.225</length></cylinder></geometry>
+      <collision name="c"><pose>0 0 0 1.5707963 0 0</pose><geometry><cylinder><radius>0.33</radius><length>0.225</length></cylinder></geometry>
         <surface><friction><ode><mu>1.2</mu><mu2>1.2</mu2></ode></friction></surface></collision>
     </link>    <link name="wheel_rear_right">
       <pose>-1.280 -0.768 0.330 0 0 0</pose>
       <inertial><mass>12</mass><inertia><ixx>0.6</ixx><iyy>0.6</iyy><izz>0.6</izz></inertia></inertial>
       <visual name="v"><geometry><mesh><uri>model://gr_yaris/meshes/wheel.glb</uri></mesh></geometry></visual>
-      <collision name="c"><geometry><cylinder><radius>0.33</radius><length>0.225</length></cylinder></geometry>
+      <collision name="c"><pose>0 0 0 1.5707963 0 0</pose><geometry><cylinder><radius>0.33</radius><length>0.225</length></cylinder></geometry>
         <surface><friction><ode><mu>1.2</mu><mu2>1.2</mu2></ode></friction></surface></collision>
     </link>    <joint name="steer_left_joint" type="revolute">
       <parent>chassis</parent><child>steer_left</child><axis><xyz>0 0 1</xyz>
@@ -71,6 +71,7 @@
       <right_joint>wheel_rear_right_joint</right_joint>
       <left_steering_joint>steer_left_joint</left_steering_joint>
       <right_steering_joint>steer_right_joint</right_steering_joint>
+      <wheel_radius>0.330</wheel_radius>
       <wheel_base>2.560</wheel_base>
       <wheel_separation>1.536</wheel_separation>
       <steering_limit>0.45</steering_limit>
@@ -80,14 +81,6 @@
       <min_acceleration>-8.5</min_acceleration>
       <max_acceleration>5.3</max_acceleration>
       <topic>/model/gr_yaris/cmd_vel</topic>
-    </plugin>
-    <plugin filename="gz-sim-track-controller-system" name="gz::sim::systems::TrackController">
-      <link>left_track</link><min_velocity>-6</min_velocity><max_velocity>10.8</max_velocity>
-      <min_acceleration>-3</min_acceleration><max_acceleration>2</max_acceleration>
-    </plugin>
-    <plugin filename="gz-sim-track-controller-system" name="gz::sim::systems::TrackController">
-      <link>right_track</link><min_velocity>-6</min_velocity><max_velocity>10.8</max_velocity>
-      <min_acceleration>-3</min_acceleration><max_acceleration>2</max_acceleration>
     </plugin>
   </model>
 </sdf>
