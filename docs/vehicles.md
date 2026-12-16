@@ -1,6 +1,9 @@
 # Vehicles
 
 Blender 程序化建模（`scripts/build_vehicles_blender.py`）→ GLB → SDF（`scripts/gen_vehicle_sdf.py`）。
+Model Y Juniper 改用高精度獨立建模（`scripts/build_model_y_juniper.py`，含 Gazebo 轉換：
++Y 車頭轉 +X、車身/輪圈分件、Sub-D Level 2 後減面至車身約 81k 面、右輪視覺翻面）；
+`build_vehicles_blender.py` 會跳過 Model Y 以免覆蓋。
 GLB 不進版控，首次使用先 build。參數經網路規格核實（2026-12-14）：
 
 | 車款 | 長×寬×高 (m) | 軸距 | 輪距 | 極速 | 0-100 | 最小迴轉直徑 | 最大轉向角 |

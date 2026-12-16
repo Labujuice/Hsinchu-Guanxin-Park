@@ -349,6 +349,10 @@ def build_tank():
     bpy.ops.export_scene.gltf(filepath=os.path.join(out,'turret.glb'),export_format='GLB',export_yup=True,export_apply=True)
     print('BUILT',name)
 
-for n,s in VEHICLES.items(): build_car(n,s)
+for n,s in VEHICLES.items():
+    if n=='model_y_juniper':
+        print('SKIP model_y_juniper: built by scripts/build_model_y_juniper.py')
+        continue
+    build_car(n,s)
 build_tank()
 json.dump(VEHICLES,open(os.path.join(ROOT,'models','vehicle_specs.json'),'w'),indent=1)

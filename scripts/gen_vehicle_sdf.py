@@ -4,11 +4,11 @@ import os, json
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SPECS=json.load(open(os.path.join(ROOT,'models','vehicle_specs.json')))
 
-def wheel_link(name,x,y,z,r,w):
+def wheel_link(name,x,y,z,r,w,flip=False):
     return f'''    <link name="{name}">
       <pose>{x:.3f} {y:.3f} {z:.3f} 0 0 0</pose>
       <inertial><mass>12</mass><inertia><ixx>0.6</ixx><iyy>0.6</iyy><izz>0.6</izz></inertia></inertial>
-      <visual name="v"><geometry><mesh><uri>model://{{MODEL}}/meshes/wheel.glb</uri></mesh></geometry></visual>
+      <visual name="v">{'<pose>0 0 0 0 0 3.14159265</pose>' if flip else ''}<geometry><mesh><uri>model://{{MODEL}}/meshes/wheel.glb</uri></mesh></geometry></visual>
       <collision name="c"><pose>0 0 0 1.5707963 0 0</pose><geometry><cylinder><radius>{r}</radius><length>{w}</length></cylinder></geometry>
         <surface><friction><ode><mu>1.2</mu><mu2>1.2</mu2></ode></friction></surface></collision>
     </link>'''
@@ -26,11 +26,11 @@ def car_sdf(name,s):
       <parent>chassis</parent><child>steer_{side}</child><axis><xyz>0 0 1</xyz>
       <limit><lower>{-s['max_steer']}</lower><upper>{s['max_steer']}</upper><effort>100000</effort><velocity>2</velocity></limit></axis></joint>
 '''
-        links+=wheel_link(f'wheel_front_{side}',0,0,0,r,w).replace('{MODEL}',name)
+        links+=wheel_link(f'wheel_front_{side}',0,0,0,r,w,flip=(side=='right')).replace('{MODEL}',name)
         joints+=f'''    <joint name="wheel_front_{side}_joint" type="revolute">
       <parent>steer_{side}</parent><child>wheel_front_{side}</child><axis><xyz>0 1 0</xyz></axis></joint>
 '''
-        links+=wheel_link(f'wheel_rear_{side}',rx,sgn*fy,r,r,w).replace('{MODEL}',name)
+        links+=wheel_link(f'wheel_rear_{side}',rx,sgn*fy,r,r,w,flip=(side=='right')).replace('{MODEL}',name)
         joints+=f'''    <joint name="wheel_rear_{side}_joint" type="revolute">
       <parent>chassis</parent><child>wheel_rear_{side}</child><axis><xyz>0 1 0</xyz></axis></joint>
 '''
