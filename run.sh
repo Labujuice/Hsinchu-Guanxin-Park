@@ -60,6 +60,10 @@ while [[ $# -gt 0 ]]; do
         --build-vehicles)
             exec "${REPO_ROOT}/scripts/build_all_vehicles.sh" "${BLENDER:-blender}"
             ;;
+        --dogs)
+            shift
+            exec "${REPO_ROOT}/scripts/run_dogs_in_park.sh" "$@"
+            ;;
         --help|-h)
             echo "================================================================="
             echo "  新竹關新路街區模擬啟動腳本 (Hsinchu Guanxin Park Launcher)"
@@ -81,6 +85,7 @@ while [[ $# -gt 0 ]]; do
             echo "  --run, -r      啟動後立即執行模擬"
             echo "  --vehicle <name>  在關新路世界 spawn 車輛駕駛 (model_y_juniper|corolla_2015|gr_yaris|m4_sherman)"
             echo "  --build-vehicles  一次建四台車 GLB + SDF (Model Y 高精度版 + 其餘三台)"
+            echo "  --dogs [opts]     在關新公園同時啟動雙狗 (Dog A quad-sdk + Dog B standalone)；支援 --gui/--verify/--rebuild"
             echo "  --help, -h     顯示此說明訊息"
             echo ""
             echo "常用範例:"

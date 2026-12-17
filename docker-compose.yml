@@ -19,3 +19,41 @@ services:
     command: ros2 launch guanxin_sim sim.launch.py
     stdin_open: true
     tty: true
+
+  guanxin_dogs:
+    profiles: ["dogs"]
+    image: go2-quadruped-control:latest
+    container_name: guanxin_dogs_sim
+    network_mode: host
+    ipc: host
+    environment:
+      - DISPLAY=${DISPLAY:-:0}
+      - QT_X11_NO_MITSHM=1
+      - DOG_FOR_GAZEBO_SRC=/dog_ws/src/dog_for_gazebo
+      - ROS_LOCALHOST_ONLY=1
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+      - ./src/guanxin_sim:/dog_ws/src/guanxin_sim:ro
+      - ./external/dog_for_gazebo/src:/dog_ws/src/dog_for_gazebo:ro
+      - ./scripts:/dog_ws/scripts:ro
+      - guanxin_dogs_build:/dog_ws/build
+      - guanxin_dogs_install:/dog_ws/install
+      - guanxin_dogs_log:/dog_ws/log
+    working_dir: /dog_ws
+    command: >
+      bash -c "source /opt/ros/jazzy/setup.bash &&
+               if [ ! -f /dog_ws/install/setup.bash ]; then
+                 colcon --log-base /dog_ws/log build --base-paths /dog_ws/src/guanxin_sim /dog_ws/src/dog_for_gazebo --build-base /dog_ws/build --install-base /dog_ws/install --symlink-install --cmake-args -DCMAKE_BUILD_TYPE=Release --packages-up-to guanxin_sim go2_sim local_planner robot_driver body_force_estimator gazebo_plugins go2_description sensor_description quad_utils;
+               fi &&
+               source /dog_ws/install/setup.bash &&
+               export GZ_SIM_SYSTEM_PLUGIN_PATH=/opt/ros/jazzy/lib:/dog_ws/install/gazebo_plugins/lib &&
+               export LD_LIBRARY_PATH=\$${LD_LIBRARY_PATH}:/dog_ws/install/gazebo_plugins/lib:/dog_ws/install/quad_utils/lib:/dog_ws/install/robot_driver/lib:/dog_ws/install/nmpc_controller/lib:/dog_ws/install/RBDL/lib:/dog_ws/install/unitree_sdk2/lib &&
+               export GZ_SIM_RESOURCE_PATH=/dog_ws/install/guanxin_sim/share/guanxin_sim/models:/dog_ws/install/go2_description/share/go2_description/models:/dog_ws/install/sensor_description/share/sensor_description/models:/opt/ros/jazzy/share &&
+               ros2 launch guanxin_sim dogs_in_park.launch.py gui:=false run:=true"
+    stdin_open: true
+    tty: true
+
+volumes:
+  guanxin_dogs_build:
+  guanxin_dogs_install:
+  guanxin_dogs_log:
