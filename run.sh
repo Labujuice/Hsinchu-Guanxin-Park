@@ -53,6 +53,13 @@ while [[ $# -gt 0 ]]; do
             RUN_SIM="true"
             shift
             ;;
+        --vehicle)
+            VEHICLE_NAME="${2:?usage: $0 --vehicle <model_y_juniper|corolla_2015|gr_yaris|m4_sherman>}"
+            exec "${REPO_ROOT}/scripts/run_vehicle.sh" "${VEHICLE_NAME}"
+            ;;
+        --build-vehicles)
+            exec "${REPO_ROOT}/scripts/build_all_vehicles.sh" "${BLENDER:-blender}"
+            ;;
         --help|-h)
             echo "================================================================="
             echo "  新竹關新路街區模擬啟動腳本 (Hsinchu Guanxin Park Launcher)"
@@ -72,6 +79,8 @@ while [[ $# -gt 0 ]]; do
             echo "  --verify       載入相機驗證世界 (guanxin_verify.sdf，預設暫停避免持續存圖)"
             echo "  --paused, -p   以暫停狀態啟動 Gazebo"
             echo "  --run, -r      啟動後立即執行模擬"
+            echo "  --vehicle <name>  在關新路世界 spawn 車輛駕駛 (model_y_juniper|corolla_2015|gr_yaris|m4_sherman)"
+            echo "  --build-vehicles  一次建四台車 GLB + SDF (Model Y 高精度版 + 其餘三台)"
             echo "  --help, -h     顯示此說明訊息"
             echo ""
             echo "常用範例:"
