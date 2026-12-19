@@ -8,7 +8,19 @@
         <geometry><mesh><uri>model://guanxin_city/meshes/visual.glb</uri><scale>1 1 1</scale></mesh></geometry>
       </visual>
       <collision name="ground"><pose>170 300 -0.05 0 0 0</pose><geometry><box><size>1140 1280 0.1</size></box></geometry>
-        <surface><friction><ode><mu>0.9</mu><mu2>0.9</mu2></ode></friction></surface></collision>
+        <surface>
+          <friction><ode><mu>1.2</mu><mu2>1.2</mu2></ode></friction>
+          <bounce>
+            <restitution_coefficient>0.0</restitution_coefficient>
+            <threshold>100000.0</threshold>
+          </bounce>
+          <contact><ode>
+            <kp>250000.0</kp>
+            <kd>2500.0</kd>
+            <max_vel>0.01</max_vel>
+            <min_depth>0.003</min_depth>
+          </ode></contact>
+        </surface></collision>
       <collision name="b0"><pose>-70.1 710.1 24.0 0 0 0</pose><geometry><box><size>34.2 34.0 48.0</size></box></geometry></collision>
       <collision name="b1"><pose>-59.9 807.9 22.4 0 0 0</pose><geometry><box><size>52.3 55.7 44.8</size></box></geometry></collision>
       <collision name="b2"><pose>-33.3 691.1 32.0 0 0 0</pose><geometry><box><size>34.6 45.9 64.0</size></box></geometry></collision>
@@ -339,6 +351,24 @@
       <collision name="infill_171"><pose>-374.91 -109.42 6.40 0 0 2.5714</pose><geometry><box><size>11.0 10.0 12.80</size></box></geometry></collision>
       <collision name="infill_172"><pose>-379.86 -56.26 6.40 0 0 1.0600</pose><geometry><box><size>11.0 10.0 12.80</size></box></geometry></collision>
       <!-- INFILL_COLLISIONS_END -->
+      <!-- PARK_COLLISIONS_BEGIN -->
+      <collision name="park_hills">
+        <geometry><mesh><uri>model://guanxin_city/meshes/park_hills.stl</uri><scale>1 1 1</scale></mesh></geometry>
+        <surface>
+          <friction><ode><mu>1.2</mu><mu2>1.2</mu2></ode></friction>
+          <bounce>
+            <restitution_coefficient>0.0</restitution_coefficient>
+            <threshold>100000.0</threshold>
+          </bounce>
+          <contact><ode>
+            <kp>250000.0</kp>
+            <kd>2500.0</kd>
+            <max_vel>0.01</max_vel>
+            <min_depth>0.003</min_depth>
+          </ode></contact>
+        </surface>
+      </collision>
+      <!-- PARK_COLLISIONS_END -->
     </link>
   </model>
 </sdf>

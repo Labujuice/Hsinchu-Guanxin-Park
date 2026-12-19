@@ -1,0 +1,3 @@
+[submodule "external/dog_for_gazebo"]
+	path = external/dog_for_gazebo
+	url = https://github.com/Labujuice/dog_for_gazebo

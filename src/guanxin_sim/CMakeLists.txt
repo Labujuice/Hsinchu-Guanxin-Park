@@ -7,11 +7,12 @@ endif()
 
 find_package(ament_cmake REQUIRED)
 
-# Install launch, worlds, and models directories into share/guanxin_sim/
+# Install launch, worlds, models, and scripts directories into share/guanxin_sim/
 install(DIRECTORY
   launch
   worlds
   models
+  scripts
   DESTINATION share/${PROJECT_NAME}
 )
 
